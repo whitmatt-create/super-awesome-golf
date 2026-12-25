@@ -4,13 +4,14 @@ An arcade golf game for phones, in the same style as Super Awesome Cricket. It i
 
 - **Aim:** drag left or right.
 - **Hit:** pull down to start the backswing, then flick up as soon as the club gets to the top. How far you pull sets the power. Flick early and you only get the power the club had reached. Wait at the top and the power drains fast. The flag on the power bar marks the power needed on flat ground with no wind.
+- **Shape:** tap the golf ball and drag its marker before you swing. Left is a draw, right is a fade, top is topspin and bottom is backspin, and it can mix two of them.
 - **Curve:** swipe left or right while the ball is in the air.
 - **On Fire:** three perfect shots in a row make the next one go 10% further.
 - **Putting:** no timing. Pull down for power and flick up. Dots on the green run downhill, and red ones are steep.
 
 ## Courses
 
-The three 18-hole courses are in `COURSES`, one line per hole. The comment above it explains the format: par, length, bends, climb and hazards. `THEMES` holds the colours, trees, hills and wind for each setting. Its `wood` number sets how thickly trees grow. `bake` plants them along both sides of the hole, always leaving the way out from the tee open.
+The three 18-hole courses are in `COURSES`, one line per hole. The comment above it explains the format: par, length, bends, climb and hazards. `THEMES` holds the colours, trees, hills and wind for each setting. Its `wood` number sets how thickly trees grow. `bake` plants them along both sides of the hole, always leaving the way out from the tee open. `BEND`, `SWAY` and `CLIMB` stretch the bends and climbs in every description, so change those to make all the courses straighter or flatter.
 
 `randomCourse` makes a course from a six-character code. It writes the same kind of hole descriptions, so everything after that is shared. **The same code must always make the same course**, so changing the order of the random calls in `randomCourse`, `buildHole` or `bake` changes every course people have already shared.
 
@@ -18,7 +19,7 @@ The three 18-hole courses are in `COURSES`, one line per hole. The comment above
 
 ## Ball and clubs
 
-Distances are in `CLUBS`, bounce and roll in `SURF`, and how much power each lie costs in `LIE`, and how far a shot from it can stray in `STRAY`. `plan` picks the club and target.
+Distances are in `CLUBS`, bounce and roll in `SURF`, and how much power each lie costs in `LIE`, and how far a shot from it can stray in `STRAY`. `plan` picks the club and target. `spun` turns the marker on the ball into spin, height and sideways push, and `SHAPE` is the strongest push.
 
 Swing timing is `BACK` (seconds for a full backswing), `TOP` (how long you can wait at the top for free) and `kept` (how fast the power drains after that). `backswing` runs it each frame. `SMOOTH` is how far the club trails the finger, which evens out a finger that drags or sticks on the glass. Power that drained while the finger was stuck comes back when it moves on.
 
