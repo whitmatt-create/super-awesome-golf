@@ -89,13 +89,13 @@ const TAU=Math.PI*2,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=u=>u*u*(3-
 /* the same seed always gives the same numbers, which is what makes a course code work */
 const rng=seed=>{let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}};
 /* ---------- looks ---------- */
-/* r rough, f fairway, g green, fr fringe, s sand, w water. trees: [sprite, height from, to, how common]. hills: metres of rise and fall. wind: strongest, m/s */
+/* r rough, f fairway, g green, fr fringe, s sand, w water. trees: [sprite, height from, to, how common]. wood: how thickly they grow, 0 to 1. hills: metres of rise and fall. wind: strongest, m/s */
 const THEMES={
- bush:{n:'Bushland',r:['#4c8a38','#437d33'],f:['#74b944','#67ac3d'],g:['#a2dc5c','#95d153'],fr:'#83c64c',s:'#f6e2a4',lip:'#3b6b2b',w:['#2f9fd0','#6fd0ec'],sky:['#35a9dd','#bfeaf2'],hill:['#6fae92','#8cc3b0'],trees:[[0,11,17,5],[1,8,13,4],[4,1.5,2.6,2]],near:[[4,.7,1.3,2],[5,.4,.7,1]],pet:[8,1.7],hills:5,wind:4},
- coast:{n:'Coast',r:['#8fa84c','#829b44'],f:['#7cc255','#6fb54b'],g:['#a8e06a','#9bd560'],fr:'#8ccc5b',s:'#ffeebd',lip:'#6d7f35',w:['#1597c9','#5fd6ea'],sky:['#2f9fe0','#d4f3f7'],hill:['#7fb7c9','#a5d2dc'],trees:[[3,8,13,3],[4,1.4,2.4,4]],near:[[5,.5,.9,3],[4,.6,1,1]],pet:[13,.8],hills:4,wind:8},
- outback:{n:'Outback',r:['#c96a35','#bb5d2c'],f:['#79b548','#6ca840'],g:['#a4d85c','#97cc52'],fr:'#87c04d',s:'#ffd9a0',lip:'#8c3f1c',w:['#2a93b8','#74cfe0'],sky:['#3b9fe0','#ffe3b8'],hill:['#c0603a','#d98a5c'],trees:[[11,8,13,3],[7,2,4,2],[6,1.2,3,2],[4,1.2,2,1]],near:[[5,.5,1,5],[6,.4,.8,1]],pet:[8,1.7],hills:7,wind:6},
- alpine:{n:'Snowy',r:['#e9f2f6','#dce9f0'],f:['#7dbb62','#70ae57'],g:['#a5da72','#98ce67'],fr:'#88c566',s:'#f3dfae',lip:'#9fb8c6',w:['#4aa6cf','#bfe8f5'],sky:['#5fb4e6','#e8f6fb'],hill:['#a9c4d6','#d6e6ef'],trees:[[9,8,16,6],[6,1,2.4,1]],near:[[6,.4,.8,1]],pet:[14,1],hills:8,wind:5},
- jungle:{n:'Jungle',r:['#2f7a45','#276c3c'],f:['#66bd4a','#59af41'],g:['#a0e266','#92d65b'],fr:'#7ccb52',s:'#fbe7b0',lip:'#1f5330',w:['#1aa69a','#74e0cf'],sky:['#3fb8c9','#dff7e2'],hill:['#3f9270','#6fb893'],trees:[[12,10,17,5],[3,9,14,3],[4,1.6,3,2]],near:[[4,.8,1.6,3]],pet:[13,.8],hills:6,wind:3}};
+ bush:{n:'Bushland',r:['#4c8a38','#437d33'],f:['#74b944','#67ac3d'],g:['#a2dc5c','#95d153'],fr:'#83c64c',s:'#f6e2a4',lip:'#3b6b2b',w:['#2f9fd0','#6fd0ec'],sky:['#35a9dd','#bfeaf2'],hill:['#6fae92','#8cc3b0'],trees:[[0,11,17,5],[1,8,13,4],[4,1.5,2.6,2]],wood:.7,near:[[4,.7,1.3,2],[5,.4,.7,1]],pet:[8,1.7],hills:5,wind:4},
+ coast:{n:'Coast',r:['#8fa84c','#829b44'],f:['#7cc255','#6fb54b'],g:['#a8e06a','#9bd560'],fr:'#8ccc5b',s:'#ffeebd',lip:'#6d7f35',w:['#1597c9','#5fd6ea'],sky:['#2f9fe0','#d4f3f7'],hill:['#7fb7c9','#a5d2dc'],trees:[[3,8,13,3],[4,1.4,2.4,4]],wood:.45,near:[[5,.5,.9,3],[4,.6,1,1]],pet:[13,.8],hills:4,wind:8},
+ outback:{n:'Outback',r:['#c96a35','#bb5d2c'],f:['#79b548','#6ca840'],g:['#a4d85c','#97cc52'],fr:'#87c04d',s:'#ffd9a0',lip:'#8c3f1c',w:['#2a93b8','#74cfe0'],sky:['#3b9fe0','#ffe3b8'],hill:['#c0603a','#d98a5c'],trees:[[11,8,13,3],[7,2,4,2],[6,1.2,3,2],[4,1.2,2,1]],wood:.45,near:[[5,.5,1,5],[6,.4,.8,1]],pet:[8,1.7],hills:7,wind:6},
+ alpine:{n:'Snowy',r:['#e9f2f6','#dce9f0'],f:['#7dbb62','#70ae57'],g:['#a5da72','#98ce67'],fr:'#88c566',s:'#f3dfae',lip:'#9fb8c6',w:['#4aa6cf','#bfe8f5'],sky:['#5fb4e6','#e8f6fb'],hill:['#a9c4d6','#d6e6ef'],trees:[[9,8,16,6],[6,1,2.4,1]],wood:.75,near:[[6,.4,.8,1]],pet:[14,1],hills:8,wind:5},
+ jungle:{n:'Jungle',r:['#2f7a45','#276c3c'],f:['#66bd4a','#59af41'],g:['#a0e266','#92d65b'],fr:'#7ccb52',s:'#fbe7b0',lip:'#1f5330',w:['#1aa69a','#74e0cf'],sky:['#3fb8c9','#dff7e2'],hill:['#3f9270','#6fb893'],trees:[[12,10,17,5],[3,9,14,3],[4,1.6,3,2]],wood:.95,near:[[4,.8,1.6,3]],pet:[13,.8],hills:6,wind:3}};
 /* ---------- the three courses ----------
    name | par | metres | bends at 1/3, 2/3 and the green, metres right | climb to the green, metres | hazards
    B60L fairway bunker 60% along on the left (C is the middle). GL GR GF GK bunker left, right, front or back of the green
@@ -226,11 +226,17 @@ function bake(h){const CS=1,HS=2,nx=Math.ceil((h.x1-h.x0)/HS)*2+1,nz=Math.ceil((
  h.slope=(x,z)=>[(h.y(x+.6,z)-h.y(x-.6,z))/1.2,(h.y(x,z+.6)-h.y(x,z-.6))/1.2];
  h.out=(x,z)=>x<h.x0+3||x>h.x1-3||z<h.z0+3||z>h.z1-3;
  h.lie=(x,z)=>h.out(x,z)?'out':h.d(x,z,3)<0?'water':h.d(x,z,2)<0?'sand':h.d(x,z,1)<0?'green':h.d(x,z,0)<0?(Math.abs(x)<4.3&&Math.abs(z)<5.3?'tee':'fair'):'rough';
- /* trees and scrub. Kept off the line from the tee and away from the green */
- const r=rng(h.seed+'trees'),T=h.T,bag=l=>l.flatMap(t=>Array(t[3]).fill(t)),big=bag(T.trees),low=bag(T.near);h.trees=[];const area=(h.x1-h.x0)*(h.z1-h.z0);
- for(let i=0;i<area/85;i++){const x=h.x0+r()*(h.x1-h.x0),z=h.z0+r()*(h.z1-h.z0),d=k=>h.d(x,z,k),[s,,lat]=h.near(x,z),c=noiseAt(x,z),small=r()<.4;if(d(3)<2||d(2)<1.5||d(1)<(small?6:13)||Math.hypot(x,z)<9)continue;
-  if(small?d(0)<2:(d(0)<9||Math.abs(lat)<22||(z<60&&Math.abs(x)<24)||c<.42))continue;const t=(small?low:big)[r()*(small?low:big).length|0],H=t[1]+r()*(t[2]-t[1]);if(!small&&h.trees.some(o=>o.H>4&&Math.hypot(o.x-x,o.z-z)<4.5))continue;h.trees.push({x,z,y:h.y(x,z),k:t[0],H,flip:r()<.5?-1:1,hit:H>5})}
- function noiseAt(x,z){return .5+.35*Math.sin(x*.045+h.L)+.3*Math.sin(z*.038+x*.02+h.L*2)}
+ /* trees and scrub. Tall trees follow both edges of the hole in clumps with gaps, a few stand right at the edge, and thinner woods fill in behind */
+ const r=rng(h.seed+'trees'),T=h.T,bag=l=>l.flatMap(t=>Array(t[3]).fill(t)),any=bag(T.trees),tall=bag(T.trees.filter(t=>t[2]>5)),low=bag(T.near),area=(h.x1-h.x0)*(h.z1-h.z0);h.trees=[];
+ const pick=l=>l[r()*l.length|0],put=(x,z,t)=>{const H=t[1]+r()*(t[2]-t[1]);h.trees.push({x,z,y:h.y(x,z),k:t[0],H,flip:r()<.5?-1:1,hit:H>5})},
+  beside=(s,o)=>{const p=h.at(s);return [p.x+p.tz*o,p.z-p.tx*o]},
+  /* room for a tree. edge: metres to leave to the fairway, gap: to the next tree. The way out from the tee stays open */
+  room=(x,z,edge,gap)=>!h.out(x,z)&&h.d(x,z,3)>2&&h.d(x,z,2)>1.5&&h.d(x,z,1)>9&&h.d(x,z,0)>edge&&(z>70||Math.abs(x)>11+z*.06)&&!h.trees.some(o=>o.H>1.5&&Math.hypot(o.x-x,o.z-z)<gap);
+ /* one or two on the edge of the fairway, on the inside of the bend if there is one */
+ if(h.par>3){const m=h.at(h.L*.5),e=h.at(h.L),turn=(e.x-m.x)*m.tz-(e.z-m.z)*m.tx;for(let i=0,n=0,N=1+(r()<T.wood);i<30&&n<N;i++){const sg=Math.abs(turn)>6&&r()<.75?Math.sign(turn):r()<.5?-1:1,[x,z]=beside(h.L*(.36+r()*.4),sg*(h.half+1+r()*5));if(room(x,z,1.5,12)){put(x,z,pick(tall));n++}}}
+ for(const sg of [-1,1]){const q=r()*TAU,q2=r()*TAU;for(let s=14;s<h.L+8;s+=2.2){const clump=.5+.42*Math.sin(s*.05+q)+.25*Math.sin(s*.13+q2);if(r()>T.wood*sst(.12,.6,clump))continue;const [x,z]=beside(s,sg*(h.half*(h.par==3?.8:1)+4+r()**1.4*15));if(room(x,z,3.5,4.6))put(x,z,pick(tall))}}
+ for(let i=0;i<area/50;i++){const x=h.x0+r()*(h.x1-h.x0),z=h.z0+r()*(h.z1-h.z0),thick=.5+.35*Math.sin(x*.045+h.L)+.3*Math.sin(z*.038+x*.02+h.L*2);if(r()<T.wood*sst(.15,.7,thick)&&room(x,z,12,5.5))put(x,z,pick(any))}
+ for(let i=0;i<area/210;i++){const x=h.x0+r()*(h.x1-h.x0),z=h.z0+r()*(h.z1-h.z0);if(h.d(x,z,3)>2&&h.d(x,z,2)>1.5&&h.d(x,z,1)>6&&h.d(x,z,0)>2&&Math.hypot(x,z)>9)put(x,z,pick(low))}
  for(let i=0,n=0;i<200&&n<3;i++){const p=h.at(h.L*(.25+r()*.6)),o=(r()<.5?-1:1)*(h.half+8+r()*12),x=p.x+p.tz*o,z=p.z-p.tx*o;if(h.d(x,z,3)<3||h.d(x,z,2)<2||h.d(x,z,0)<3)continue;n++;h.trees.push({x,z,y:h.y(x,z),k:T.pet[0],H:T.pet[1],flip:r()<.5?-1:1})}
  return h}
 /* ---------- clubs and the ball ---------- */
@@ -241,11 +247,11 @@ const SURF={tee:{e:.32,f:.55,r:4.6},fair:{e:.32,f:.55,r:4.6},green:{e:.27,f:.42,
 /* how much of a club's distance you get from each lie */
 const LIE={tee:()=>1,fair:()=>1,green:()=>1,rough:c=>c.i==PUT?.6:c.i>=5?.92:c.i<2?.72:.82,sand:c=>c.i==PUT?.25:c.i==6||c.i==7?.92:.6};
 const FLAT=s=>({y:()=>0,slope:()=>[0,0],lie:()=>s});
-/* moves the ball on by dt. Returns what happened, if anything */
+/* moves the ball on by dt. Returns what happened, if anything. A trunk the ball started right beside doesn't count */
 function stepBall(b,dt,E,wind=[0,0],cup,trees){const px=b.x,pz=b.z;let ev='';
  if(!b.roll){const rx=b.vx-wind[0],rz=b.vz-wind[1],s=Math.hypot(rx,b.vy,rz)*DRAG;b.vx-=rx*s*dt;b.vy-=(b.vy*s+9.8)*dt;b.vz-=rz*s*dt;if(b.curve&&!b.hits){b.vx+=b.rx*b.curve*dt;b.vz+=b.rz*b.curve*dt}
   b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;
-  if(trees&&!b.tree)for(const t of trees)if(t.hit){const d=Math.hypot(b.x-t.x,b.z-t.z),u=(b.y-t.y)/t.H;if(d<t.H*.24&&u<.96&&(u>.42||d<.5)){b.tree=1;b.vx*=-.12+.3*t.flip*.3;b.vz*=.14;b.vy=Math.min(b.vy*.2,1);b.curve=0;ev='tree';break}}
+  if(trees&&!b.tree)for(const t of trees)if(t.hit){const d=Math.hypot(b.x-t.x,b.z-t.z),u=(b.y-t.y)/t.H;if(d<t.H*.24&&u<.96&&(u>.42||d<.5&&Math.hypot(t.x-b.x0,t.z-b.z0)>1)){b.tree=1;b.vx*=-.12+.3*t.flip*.3;b.vz*=.14;b.vy=Math.min(b.vy*.2,1);b.curve=0;ev='tree';break}}
   if(cup&&b.y-E.y(cup.x,cup.z)<2.3&&!b.pin&&Math.hypot(b.vx,b.vz)>3&&near2(px,pz,b.x,b.z,cup)<.09){b.pin=1;b.vx*=.12;b.vz*=.12;b.vy*=.4;ev='pin'}
   const g=E.y(b.x,b.z);if(b.y<=g){b.y=g;const l=E.lie(b.x,b.z),S=SURF[l];if(l=='water')return 'water';const [gx,gz]=E.slope(b.x,b.z),n=1/Math.hypot(gx,1,gz),nx=-gx*n,nz=-gz*n,vn=b.vx*nx+b.vy*n+b.vz*nz;
    if(vn<0){const first=!b.hits;b.hits=(b.hits||0)+1;b.vx-=vn*nx;b.vy-=vn*n;b.vz-=vn*nz;const k=S.f*(first?1-.55*b.spin:1);b.vx*=k;b.vy*=k;b.vz*=k;const e=-vn*S.e;b.vx+=e*nx;b.vy+=e*n;b.vz+=e*nz;
@@ -273,7 +279,7 @@ function plan(h,b){const lie=h.lie(b.x,b.z),dx=h.cup.x-b.x,dz=h.cup.z-b.z,D=Math
   const good=v=>{const p=h.at(v);return h.d(p.x,p.z,3)>9&&h.d(p.x,p.z,2)>4&&h.d(p.x,p.z,0)<-3};let t=s;while(t>s-90&&!good(t))t-=4;if(good(t))s=t;const p=h.at(s);x=p.x;z=p.z;d=Math.hypot(x-b.x,z-b.z)}
  const c=fit(d,surf),k=LIE[lie](c);return {c,x,z,D,d,range:0,k,p:need(c,d,surf,k),surf}}
 /* sets the ball going. dir: compass angle, off: error, curve: sideways push, m/s each second */
-function launch(b,c,p,k,dir,curve,range){const n={x:b.x,y:b.y+.02,z:b.z,rx:Math.cos(dir),rz:-Math.sin(dir),curve,spin:c.s};const v=c.i==PUT?puttSpeed(p*range*k):speed(c,p*k),a=c.a;n.vx=Math.sin(dir)*v*Math.cos(a);n.vz=Math.cos(dir)*v*Math.cos(a);n.vy=v*Math.sin(a);if(c.i==PUT){n.roll=1;n.y=b.y}return n}
+function launch(b,c,p,k,dir,curve,range){const n={x:b.x,y:b.y+.02,z:b.z,x0:b.x,z0:b.z,rx:Math.cos(dir),rz:-Math.sin(dir),curve,spin:c.s};const v=c.i==PUT?puttSpeed(p*range*k):speed(c,p*k),a=c.a;n.vx=Math.sin(dir)*v*Math.cos(a);n.vz=Math.cos(dir)*v*Math.cos(a);n.vy=v*Math.sin(a);if(c.i==PUT){n.roll=1;n.y=b.y}return n}
 /* somewhere dry to drop, from the last dry place the ball passed over */
 function dropAt(h,p){let {x,z}=p;for(let i=0;i<60&&(h.lie(x,z)=='water'||h.d(x,z,3)<2.5||h.lie(x,z)=='out'||h.lie(x,z)=='sand');i++){const [s]=h.near(x,z),q=h.at(Math.max(0,s-3)),d=Math.hypot(q.x-x,q.z-z)||1;x+=(q.x-x)/d*1.6;z+=(q.z-z)/d*1.6}return h.lie(x,z)=='water'?{x:0,z:0}:{x,z}}
 /*END*/
@@ -605,7 +611,7 @@ let R=null,h=null,b=null,ph='idle',t=0,aim=0,ci=0,pl=null,pw=0,swing=0,stroke=0,
 const me=()=>WHO[R?R.who:save.who],par=()=>R.c.holes[R.i].par,toPar=()=>R.s.reduce((a,v,i)=>a+v-R.c.holes[R.o+i].par,0),fmtPar=v=>v?v>0?'+'+v:'\u2212'+-v:'E',still=()=>!save.fx;
 const LN={tee:'Tee',fair:'Fairway',rough:'Rough',sand:'Bunker',green:'Green',water:'Water',out:'Out of bounds'};
 function startRound(id,o=0,n=18,from){const c=course(id);R={c,id,who:save.who,o,n,i:o,s:[]};if(from){R.s=from.s;R.who=from.who;R.i=o+from.s.length}$('menu').hidden=true;document.body.classList.add('play');fire=perf=0;size();loadHole(from&&from.at);full()}
-function loadHole(at){const q=R.c.holes[R.i];h=bake(buildHole(q,R.c.t,R.c.id+R.i));if(R.i==17){const p=h.at(h.L),d=h.gr+17;h.trees.push({x:p.x+p.tx*d,z:p.z+p.tz*d,y:h.y(p.x+p.tx*d,p.z+p.tz*d),k:10,H:11,flip:1})}LAND.load(h);mapc=plot(h,1.6);
+function loadHole(at){const q=R.c.holes[R.i];h=bake(buildHole(q,R.c.t,R.c.id+R.i));if(R.i==17){const p=h.at(h.L),d=h.gr+17;h.trees=h.trees.filter(o=>Math.hypot(o.x-p.x-p.tx*d,o.z-p.z-p.tz*d)>10);h.trees.push({x:p.x+p.tx*d,z:p.z+p.tz*d,y:h.y(p.x+p.tx*d,p.z+p.tz*d),k:10,H:11,flip:1})}LAND.load(h);mapc=plot(h,1.6);
  const r=rng(R.id+R.i+'wind'),a=r()*TAU,s=r()**1.2*h.T.wind;wind=[Math.sin(a)*s,Math.cos(a)*s];stroke=at?at.n:0;b=at?{x:at.x,z:at.z}:{x:0,z:0};b.y=h.y(b.x,b.z);trail=[];react=null;conf=[];puff=[];ball=null;golfer=null;$('board').hidden=true;stow();
  if(at)setup(1);else{ph='intro';t=0;cam.a=0;hud()}}
 const stow=()=>{save.round=R?{id:R.id,o:R.o,n:R.n,s:R.s,who:R.who,at:stroke?{x:b.x,z:b.z,n:stroke}:null}:null;keep()};
