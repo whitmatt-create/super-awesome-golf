@@ -3,10 +3,10 @@
 An arcade golf game for phones, in the same style as Super Awesome Cricket. It is one HTML page with no build step or game library.
 
 - **Aim:** drag left or right.
-- **Hit:** pull down to set the power, then flick up. A quick flick without the pull is a full shot. The flag on the power bar marks the power needed on flat ground with no wind.
+- **Hit:** pull down to start the backswing, then flick up as soon as the club gets to the top. How far you pull sets the power. Flick early and you only get the power the club had reached. Wait at the top and the power drains fast. The flag on the power bar marks the power needed on flat ground with no wind.
 - **Curve:** swipe left or right while the ball is in the air.
 - **On Fire:** three perfect shots in a row make the next one go 10% further.
-- **Putting:** dots on the green run downhill, and red ones are steep.
+- **Putting:** no timing. Pull down for power and flick up. Dots on the green run downhill, and red ones are steep.
 
 ## Courses
 
@@ -19,6 +19,8 @@ The three 18-hole courses are in `COURSES`, one line per hole. The comment above
 ## Ball and clubs
 
 Distances are in `CLUBS`, bounce and roll in `SURF`, and what each lie costs in `LIE`. `plan` picks the club and target.
+
+Swing timing is `BACK` (seconds for a full backswing), `TOP` (how long you can wait at the top for free) and `kept` (how fast the power drains after that). `backswing` runs it each frame.
 
 ## Golfers
 
