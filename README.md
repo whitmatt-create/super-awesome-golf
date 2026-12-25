@@ -1,1 +1,39 @@
-# super-awesome-golf
+# Super Awesome Golf
+
+An arcade golf game for phones, in the same style as Super Awesome Cricket. It is one HTML page with no build step or game library.
+
+- **Aim:** drag left or right.
+- **Hit:** pull down to set the power, then flick up. A quick flick without the pull is a full shot. The flag on the power bar marks the power needed on flat ground with no wind.
+- **Curve:** swipe left or right while the ball is in the air.
+- **On Fire:** three perfect shots in a row make the next one go 10% further.
+- **Putting:** dots on the green run downhill, and red ones are steep.
+
+## Courses
+
+The three 18-hole courses are in `COURSES`, one line per hole. The comment above it explains the format: par, length, bends, climb and hazards. `THEMES` holds the colours, trees, hills and wind for each setting.
+
+`randomCourse` makes a course from a six-character code. It writes the same kind of hole descriptions, so everything after that is shared. **The same code must always make the same course**, so changing the order of the random calls in `randomCourse`, `buildHole` or `bake` changes every course people have already shared.
+
+`buildHole` turns a description into ground, and `bake` works it out on a grid that both the ball and the picture use.
+
+## Ball and clubs
+
+Distances are in `CLUBS`, bounce and roll in `SURF`, and what each lie costs in `LIE`. `plan` picks the club and target.
+
+## Golfers
+
+The six golfers and their strengths are in `WHO`. They are drawn by `FIG`, which comes from Super Awesome Cricket with the bat swapped for clubs. The scenery is drawn by `LAND`. Both need WebGL2.
+
+## Saving
+
+Everything is kept on the phone under `super-awesome-golf`: settings, best scores and the round in progress, which is saved after every shot.
+
+## Offline
+
+`sw.js` saves the game at the first visit. The newest page is always used when there is a connection. If an icon changes or a file is added, update `FILES` and raise the number in `NAME`.
+
+## Files
+
+- `index.html`: the whole game, with its fonts
+- `manifest.webmanifest` and the icons: let the game open full screen from the home screen
+- `tools/make-icon.html`: the drawing the icons are made from
