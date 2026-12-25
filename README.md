@@ -18,9 +18,9 @@ The three 18-hole courses are in `COURSES`, one line per hole. The comment above
 
 ## Ball and clubs
 
-Distances are in `CLUBS`, bounce and roll in `SURF`, and what each lie costs in `LIE`. `plan` picks the club and target.
+Distances are in `CLUBS`, bounce and roll in `SURF`, and how much power each lie costs in `LIE`, and how far a shot from it can stray in `STRAY`. `plan` picks the club and target.
 
-Swing timing is `BACK` (seconds for a full backswing), `TOP` (how long you can wait at the top for free) and `kept` (how fast the power drains after that). `backswing` runs it each frame.
+Swing timing is `BACK` (seconds for a full backswing), `TOP` (how long you can wait at the top for free) and `kept` (how fast the power drains after that). `backswing` runs it each frame. `SMOOTH` is how far the club trails the finger, which evens out a finger that drags or sticks on the glass. Power that drained while the finger was stuck comes back when it moves on.
 
 ## Golfers
 
