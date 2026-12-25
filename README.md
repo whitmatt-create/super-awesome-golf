@@ -10,7 +10,7 @@ An arcade golf game for phones, in the same style as Super Awesome Cricket. It i
 
 ## Courses
 
-The three 18-hole courses are in `COURSES`, one line per hole. The comment above it explains the format: par, length, bends, climb and hazards. `THEMES` holds the colours, trees, hills and wind for each setting.
+The three 18-hole courses are in `COURSES`, one line per hole. The comment above it explains the format: par, length, bends, climb and hazards. `THEMES` holds the colours, trees, hills and wind for each setting. Its `wood` number sets how thickly trees grow. `bake` plants them along both sides of the hole, always leaving the way out from the tee open.
 
 `randomCourse` makes a course from a six-character code. It writes the same kind of hole descriptions, so everything after that is shared. **The same code must always make the same course**, so changing the order of the random calls in `randomCourse`, `buildHole` or `bake` changes every course people have already shared.
 
