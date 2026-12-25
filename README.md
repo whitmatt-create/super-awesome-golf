@@ -11,7 +11,7 @@ An arcade golf game for phones, in the same style as Super Awesome Cricket. It i
 
 ## Courses
 
-The three 18-hole courses are in `COURSES`, one line per hole. The comment above it explains the format: par, length, bends, climb and hazards. `THEMES` holds the colours, trees, hills and wind for each setting. Its `wood` number sets how thickly trees grow. `bake` plants them along both sides of the hole and never on the line of play. `BEND`, `SWAY` and `CLIMB` stretch the bends and climbs in every description, so change those to make all the courses straighter or flatter.
+The three 18-hole courses are in `COURSES`, one line per hole. The comment above it explains the format: par, length, bends, climb and hazards. `THEMES` holds the colours, trees, hills and wind for each setting. Its `wood` number sets how thickly trees grow. `bake` plants them along both sides of the hole and never on the line of play. `buildHole` adds bunkers to the ones listed: at driver distance, and round the greens. `BEND`, `SWAY` and `CLIMB` stretch the bends and climbs in every description, so change those to make all the courses straighter or flatter.
 
 `randomCourse` makes a course from a six-character code. It writes the same kind of hole descriptions, so everything after that is shared. **The same code must always make the same course**, so changing the order of the random calls in `randomCourse`, `buildHole` or `bake` changes every course people have already shared.
 
@@ -19,7 +19,7 @@ The three 18-hole courses are in `COURSES`, one line per hole. The comment above
 
 ## Ball and clubs
 
-Distances are in `CLUBS`, bounce and roll in `SURF`, and how much power each lie costs in `LIE`, and how far a shot from it can stray in `STRAY`. `plan` picks the club and target. `spun` turns the marker on the ball into spin, height and sideways push, and `SHAPE` is the strongest push. `atCup` decides if the ball drops, runs round the lip or gets across, from its speed and how far off centre it is. `HOLE` is the size of the hole. `hitTree` handles trunks and leaves, and `CROWN` is the shape of each kind of tree.
+Distances are in `CLUBS`, bounce and roll in `SURF` and `FIRM` (soft, medium and hard ground, picked before each round), and how much power each lie costs in `LIE`, and how far a shot from it can stray in `STRAY`. `plan` picks the club and target. `spun` turns the marker on the ball into spin, height and sideways push, and `SHAPE` is the strongest push. `atCup` decides if the ball drops, runs round the lip or gets across, from its speed and how far off centre it is. `HOLE` is the size of the hole. `hitTree` handles trunks and leaves, and `CROWN` is the shape of each kind of tree.
 
 Swing timing is `BACK` (seconds for a full backswing), `TOP` (how long you can wait at the top for free) and `kept` (how fast the power drains after that). `backswing` runs it each frame. `SMOOTH` is how far the club trails the finger, which evens out a finger that drags or sticks on the glass. Power that drained while the finger was stuck comes back when it moves on.
 
