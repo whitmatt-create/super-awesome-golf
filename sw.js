@@ -1,6 +1,6 @@
 /* Keeps a copy of the game on the phone, so it can be played without a connection after the first visit.
    When there is a connection the newest version is always used, and the copy is updated. */
-const NAME='super-awesome-golf-1';
+const NAME='super-awesome-golf-2';
 const FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(NAME).then(c=>Promise.all(FILES.map(f=>c.add(new Request(f,{cache:'reload'})).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('super-awesome-golf-')&&n!=NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
