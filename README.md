@@ -33,9 +33,11 @@ The six ready-made golfers and their strengths are in `WHO`. Players can also cr
 
 ## Playing with friends
 
-Up to four people play, each on their own phone. One hosts and gets a four-character code, and the others join with it or with a link ending in `#join=CODE`. Everyone plays the hole at the same time and sees the others' balls. The host picks the course and conditions and moves everyone to the next hole.
+Up to four people play, each on their own phone. One hosts and gets a four-character code, and the others join with it or with a link ending in `#join=CODE`. Everyone either plays the hole at the same time and sees the others' balls, or takes turns, furthest from the hole first, and watches each other's shots. The host picks the course and conditions and moves everyone to the next hole.
 
 `MP` holds the game and `MP.room` is what everyone sees: the players, the course, the hole and the scores. The host's phone keeps the room and sends all of it to the others whenever it changes (`tell`). The others send their shots and scores back (`tellMine`), and `follow` brings each phone to where the room is. Anything that comes from another phone goes through `tidyRoom`, `fixGolfer` and `fixCond`. A phone that drops out keeps trying and picks up where it left off. If the host leaves for good, the game ends.
+
+When taking turns, the host decides whose shot it is (`settle`). The player's phone sends what is happening about 20 times a second (`shoot`), and the others show it a moment later with the same drawing code (`watch`), so they see that player's golfer and view. `endTurn` reports where the ball finished.
 
 The phones talk to each other directly over WebRTC (`line`). PeerJS's free public server introduces them (`broker`), and its relays help when two phones can't reach each other. The addresses are in `NET`. That service has no guarantee, so to use another PeerServer, change them there.
 
