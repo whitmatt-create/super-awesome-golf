@@ -54,5 +54,5 @@ Everything is kept on the phone under `super-awesome-golf`: settings, best score
 ## Files
 
 - `index.html`: the whole game, with its fonts
-- `manifest.webmanifest` and the icons: let the game open full screen from the home screen
+- `manifest.webmanifest` and the icons: let the game open like an app from the home screen. `display` is `standalone` so that Android keeps its own buttons and swipes; `fullscreen` hides them
 - `tools/make-icon.html`: the drawing the icons are made from
