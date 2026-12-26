@@ -31,6 +31,16 @@ Each round has its own conditions, also plain data: `{ground, wind, seed}`. `FIR
 
 The six ready-made golfers and their strengths are in `WHO`. Players can also create their own. A created golfer is plain data: a name, a number for each part of the look (`PARTS`) and 1 to 5 points for each skill (`SKILLS`, 15 points to spend, where 3 is average). `fixGolfer` makes any such data safe to use, `person` turns it into a golfer the game can play, and they are saved in `save.mine`. All golfers are drawn by `FIG`, which comes from Super Awesome Cricket with the bat swapped for clubs. The scenery is drawn by `LAND`. Both need WebGL2.
 
+## Playing with friends
+
+Up to four people play, each on their own phone. One hosts and gets a four-character code, and the others join with it or with a link ending in `#join=CODE`. Everyone plays the hole at the same time and sees the others' balls. The host picks the course and conditions and moves everyone to the next hole.
+
+`MP` holds the game and `MP.room` is what everyone sees: the players, the course, the hole and the scores. The host's phone keeps the room and sends all of it to the others whenever it changes (`tell`). The others send their shots and scores back (`tellMine`), and `follow` brings each phone to where the room is. Anything that comes from another phone goes through `tidyRoom`, `fixGolfer` and `fixCond`. A phone that drops out keeps trying and picks up where it left off. If the host leaves for good, the game ends.
+
+The phones talk to each other directly over WebRTC (`line`). PeerJS's free public server introduces them (`broker`), and its relays help when two phones can't reach each other. The addresses are in `NET`. That service has no guarantee, so to use another PeerServer, change them there.
+
+Two phones can only play together if `VER` matches. It changes by itself when anything that shapes a course changes. Raise its number when the messages change.
+
 ## Saving
 
 Everything is kept on the phone under `super-awesome-golf`: settings, best scores and the round in progress, which is saved after every shot.
