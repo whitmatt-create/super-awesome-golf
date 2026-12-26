@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #menu{position:absolute;inset:0;overflow:auto;display:flex;padding:16px;background:rgba(8,34,26,.45);z-index:4}
 #card{margin:auto;width:100%;max-width:420px;background:var(--board);border-radius:14px;padding:20px;display:grid;gap:12px}
 h1{font:800 42px/1.05 'Barlow Condensed',Impact,sans-serif;margin:0;text-wrap:balance}p{margin:0}
-#home,#crs,#pick,#make,#how,#set,#list{display:grid;gap:12px}#list{gap:6px}
+#home,#fr,#room,#crs,#pick,#make,#how,#set,#list{display:grid;gap:12px}#list{gap:6px}
 .row,#resume,#who{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}.row b,.row small,#who b,#who small{display:block}.row b{font-size:18px}.row small,#who small{font-size:14px;font-weight:500;color:#cfe3da;line-height:1.3}.row>small{text-align:right;flex:none;font-weight:700;color:#fff}#resume small{font-size:14px}
 #who span{flex:1}#who{padding:4px 16px 4px 6px}#who canvas{width:58px;height:58px;border-radius:50%;background:#2f8a5b;flex:none}#who>small{color:var(--sun);font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}.three button{padding:8px 4px}
@@ -54,6 +54,13 @@ h1{font:800 42px/1.05 'Barlow Condensed',Impact,sans-serif;margin:0;text-wrap:ba
 #bo{font-weight:700;font-size:18px;color:var(--sun);line-height:1.2}#bh{display:flex;justify-content:space-between;align-items:end;gap:12px}#bs{font:800 48px/1 'Barlow Condensed',Impact,sans-serif}#bt{display:grid;gap:8px}
 #bt table{width:100%;border-collapse:collapse;table-layout:fixed;font:600 17px/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}#bt td,#bt th{text-align:center;padding:2px 0;height:26px}#bt th:first-child{text-align:left;width:36px;font-weight:600}#bt tr:nth-child(-n+2)>*{color:#b9d3c9;height:19px;font-size:15px}
 #bt i{font-style:normal;display:inline-block;width:23px;height:23px;line-height:23px;border-radius:4px}#bt .b,#bt .e{background:var(--sun);color:#12382c;border-radius:50%}#bt .e{box-shadow:0 0 0 2px #12382c,0 0 0 3.5px var(--sun)}#bt .o{background:#24594a}#bt .d{background:var(--hot);color:#2a0d05}#bf:empty{display:none}#bf{font-size:15px}
+/* playing with friends: the lobby, and the row of players over the game */
+#fr label{font-weight:700;display:grid;gap:4px}#fr input{font:700 20px Barlow,sans-serif;min-height:46px;width:100%;border:2px solid #24594a;border-radius:8px;padding:6px 12px;background:#0c2b21;color:#fff}#fr #jc,#rcode{font:800 34px/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase}#fm:empty{display:none}#fm{color:var(--sun);font-weight:700}#fr hr{width:100%;border:0;border-top:2px solid #24594a;margin:4px 0}
+#rtop{display:flex;justify-content:space-between;align-items:center;gap:12px}#rtop small{display:block;font-size:14px;color:#cfe3da}#rcode{font-size:50px;color:var(--sun);-webkit-user-select:text;user-select:text}#rp{display:grid;gap:6px}#rp>div{display:flex;align-items:center;gap:10px;background:#0c2b21;border-radius:8px;padding:6px 12px;min-height:50px}#rp span{flex:1}#rp b,#rp span small{display:block;line-height:1.25}#rp small{font-size:14px;color:#cfe3da}#rp i,#mates i,#bt .who{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #0c2b21;flex:none}#rp i{box-shadow:0 0 0 1px #cfe3da}#rp .none{background:none;border:2px dashed #24594a;color:#8fb3a5}
+#ro{display:grid;gap:8px}#ro .three{grid-template-columns:1fr 1fr 1fr}#ro .two button{padding:6px 8px;line-height:1.2}button:disabled{opacity:.45;cursor:default}
+#mates{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding-bottom:2px}#mates span{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 5px;align-items:center;background:#0c2b21;border-radius:7px;padding:3px 7px;line-height:1.2}#mates b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mates em{font:800 16px/1 'Barlow Condensed',sans-serif;color:#fff;margin-right:3px}#mates small{grid-column:1/-1;font-size:13px;color:#b9d3c9;white-space:nowrap}#mates i{width:11px;height:11px;border:0}#mates .off{opacity:.55}
+#feed{position:absolute;left:10px;top:62px;max-width:calc(100% - 130px);background:var(--board);border-radius:9px;padding:6px 12px;font-size:15px;line-height:1.3;pointer-events:none;z-index:2}
+#bt .many th:first-child{width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* title screen: the three words land one after another, then the ball smacks into the last one */
 #splash{position:absolute;inset:0;z-index:9;overflow:hidden;display:grid;place-items:center;background:#1c6b45;cursor:pointer;container-type:size;transition:opacity .35s,transform .35s}
 #splash.off{opacity:0;transform:scale(1.12);pointer-events:none}
@@ -74,15 +81,18 @@ h1{font:800 42px/1.05 'Barlow Condensed',Impact,sans-serif;margin:0;text-wrap:ba
 #splash i:after{inset:12%;border:0;transform:none;border-radius:50%;background:radial-gradient(circle,#b9c7c2 0 22%,transparent 26%) 0 0/.115em .115em;opacity:.8}
 </style></head><body>
 <main>
-<header><div id="score">E</div><div id="need" aria-live="polite"></div><button id="pause" class="quiet">Menu</button><div id="info"></div></header>
+<header><div id="score">E</div><div id="need" aria-live="polite"></div><button id="pause" class="quiet">Menu</button><div id="info"></div><div id="mates" hidden></div></header>
 <div id="stage"><canvas id="land" aria-hidden="true"></canvas><canvas id="c" aria-label="Golf hole. Drag sideways to aim, pull down for the backswing and flick up when the club gets to the top. Or use the arrow keys to aim and change club, and hold then let go of space to hit."></canvas>
 <div id="clubs" hidden><button id="prev" class="quiet" aria-label="Shorter club">&minus;</button><div aria-live="polite"><b id="cn"></b><small id="cd"></small></div><button id="next" class="quiet" aria-label="Longer club">+</button></div>
 <button id="spin" hidden>Shot Tuning<small id="st"></small></button>
 <div id="shape" hidden><b id="sn" aria-live="polite">Straight</b><div class="two" role="group" aria-label="Kind of shot"><button id="norm" aria-pressed="true">Full shot</button><button id="punch" class="quiet" aria-pressed="false">Punch</button></div><div id="pad"><span>Topspin</span><span>Draw</span><div id="bigball" class="ball" tabindex="0" role="group" aria-label="Drag the marker, or use the arrow keys"><i id="dot" class="dot"></i></div><span>Fade</span><span>Backspin</span></div><div class="two"><button id="s0" class="quiet">Reset</button><button id="sok">Done</button></div></div>
-<div id="board" role="status" hidden><p id="bo"></p><div id="bh"><b id="bs"></b><p id="br"></p></div><div id="bt"></div><p id="bf"></p><button id="nx">Next hole</button></div>
+<div id="board" role="status" hidden><p id="bo"></p><div id="bh"><b id="bs"></b><p id="br"></p></div><div id="bt"></div><p id="bf"></p><button id="nx">Next hole</button><button id="nw" class="quiet" hidden></button></div>
+<div id="feed" role="status" hidden></div>
 </div>
 <div id="menu"><div id="card"><h1 id="title">Super Awesome Golf</h1><p id="fnote" hidden></p>
-<div id="home"><button id="resume" hidden></button><button id="who" class="quiet"></button><div id="list"></div><button id="rand">Random course</button><div class="two"><button id="howb" class="quiet">How to play</button><button id="setb" class="quiet">Settings</button></div></div>
+<div id="home"><button id="resume" hidden></button><button id="who" class="quiet"></button><div id="list"></div><button id="rand">Random course</button><button id="fri">Play with friends</button><div class="two"><button id="howb" class="quiet">How to play</button><button id="setb" class="quiet">Settings</button></div></div>
+<div id="fr" hidden><p>Up to four players, each on their own phone. Everyone plays the hole at the same time.</p><p id="fm" role="status"></p><button id="again2" hidden></button><label>Your name <input id="nm" maxlength="12" autocomplete="nickname" spellcheck="false"></label><button id="hostb">Host a game</button><hr><label>Game code <input id="jc" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="joinb">Join a game</button><button class="quiet back">Back</button></div>
+<div id="room" hidden><div id="rtop"><div><small>Game code</small><b id="rcode"></b></div><button id="rshare">Send invite</button></div><p id="rs" role="status"></p><div id="rp"></div><button id="rgo"></button><div id="ro"></div><button id="rwho" class="quiet">Change golfer</button><div class="two"><button id="rhow" class="quiet">How to play</button><button id="rset" class="quiet">Settings</button></div><button id="rleave" class="quiet"></button></div>
 <div id="crs" hidden><p id="ci"></p><div id="maps" aria-hidden="true"></div><div id="rnd"><label>Course code <input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><div class="two"><button id="again" class="quiet">Another one</button><button id="copy" class="quiet">Share code</button></div></div><p id="cm" role="status"></p><div id="cond"><b>Fairways and greens</b><div class="three" role="group" aria-label="Fairways and greens"><button data-k="ground" data-v="soft">Soft</button><button data-k="ground" data-v="medium">Medium</button><button data-k="ground" data-v="hard">Hard</button></div><b>Wind</b><div class="three" role="group" aria-label="Wind"><button data-k="wind" data-v="calm">Calm</button><button data-k="wind" data-v="breezy">Breezy</button><button data-k="wind" data-v="strong">Strong</button></div><small id="fd" aria-live="polite"></small><button id="mix" class="quiet">Random conditions</button></div><div class="three"><button id="go18">Play 18</button><button id="go9" class="quiet">9 holes</button><button id="go3" class="quiet">3 holes</button></div><button class="quiet back">Back</button></div>
 <div id="pick" hidden><button id="newg">Create a golfer</button><div id="faces"></div><button class="quiet back">Back</button></div>
 <div id="make" hidden><div id="gtop"><canvas id="gpic" width="360" height="360" aria-label="Your golfer"></canvas><canvas id="gface" width="220" height="220" aria-hidden="true"></canvas></div><label>Name <input id="gname" maxlength="16" autocomplete="off" spellcheck="false" placeholder="My golfer"></label><div class="two" role="group" aria-label="What to change"><button id="tlook">Look</button><button id="tskill" class="quiet">Skills</button></div>
@@ -709,11 +719,12 @@ const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 let R=null,h=null,b=null,ph='idle',t=0,aim=0,ci=0,pl=null,pw=0,swing=0,stroke=0,wind=[0,0],ball=null,dry=null,trail=[],hist=[],fire=0,perf=0,golfer=null,conf=[],mapc=null,bigMap=false,after=0,steer=0,shot=null,sw=null,mark={x:0,y:0},blocked=false,sink=null,clock=0,puff=[],dots=[];
 const me=()=>person(R?R.who:picked()),/* how much of the cost of a bad lie this golfer still pays when it comes to accuracy */care=()=>1-.6*(me().trap||0),par=()=>R.c.holes[R.i].par,toPar=()=>R.s.reduce((a,v,i)=>a+v-R.c.holes[R.o+i].par,0),fmtPar=v=>v?v>0?'+'+v:'\u2212'+-v:'E',still=()=>!save.fx;
 const LN={tee:'Tee',fair:'Fairway',rough:'Rough',sand:'Bunker',green:'Green',water:'Water',out:'Out of bounds'};
-function startRound(id,o=0,n=18,from){const c=course(id);const w=picked();R={c,id,who:typeof w=='object'?fixGolfer(w):w,cond:{...save.cond},o,n,i:o,s:[]};if(from){R.s=from.s;R.who=from.who;R.cond=fixCond(from.cond||{ground:from.firm});R.i=o+from.s.length}setFirm(R.cond.ground);$('menu').hidden=true;document.body.classList.add('play');fire=perf=0;size();loadHole(from&&from.at);full()}
+function startRound(id,o=0,n=18,from){const c=course(id);const w=picked();R={c,id,who:typeof w=='object'?fixGolfer(w):w,cond:{...save.cond},o,n,i:o,s:[]};if(from){R.s=from.s;R.who=from.who;R.cond=fixCond(from.cond||{ground:from.firm});R.i=o+from.s.length;R.mp=from.mp}setFirm(R.cond.ground);$('menu').hidden=true;document.body.classList.add('play');fire=perf=0;size();loadHole(from&&from.at);full()}
 function loadHole(at){const q=R.c.holes[R.i];h=bake(buildHole(q,R.c.t,R.c.id+R.i));if(R.i==17){const p=h.at(h.L),d=h.gr+17;h.trees=h.trees.filter(o=>Math.hypot(o.x-p.x-p.tx*d,o.z-p.z-p.tz*d)>10);h.trees.push({x:p.x+p.tx*d,z:p.z+p.tz*d,y:h.y(p.x+p.tx*d,p.z+p.tz*d),k:10,H:11,flip:1})}LAND.load(h);mapc=plot(h,1.6);
  const r=rng(R.id+R.i+'wind'+R.cond.seed),K=WIND[R.cond.wind],a=r()*TAU,s=(K.lo+(1-K.lo)*r()**1.2)*h.T.wind*K.k+K.add;wind=[Math.sin(a)*s,Math.cos(a)*s];stroke=at?at.n:0;b=at?{x:at.x,z:at.z}:{x:0,z:0};if(at&&/water|out/.test(h.lie(b.x,b.z)))b=dropAt(h,b);b.y=h.y(b.x,b.z);trail=[];sink=null;conf=[];puff=[];ball=null;golfer=null;$('board').hidden=true;stow();
  if(at)setup(1);else{ph='intro';t=0;cam.a=0;hud()}}
-const stow=()=>{save.round=R?{id:R.id,o:R.o,n:R.n,s:R.s,who:R.who,cond:R.cond,at:stroke?{x:b.x,z:b.z,n:stroke}:null}:null;keep()};
+/* a game with friends is kept by its host, and leaves the solo round alone */
+const stow=()=>{if(R&&R.mp){tellMine();return}save.round=R?{id:R.id,o:R.o,n:R.n,s:R.s,who:R.who,cond:R.cond,at:stroke?{x:b.x,z:b.z,n:stroke}:null}:null;keep()};
 /* gets ready for the next shot */
 function setup(cut){pl=plan(h,b);ci=pl.c.i;aim=Math.atan2(pl.x-b.x,pl.z-b.z);pw=swing=0;sw=null;steer=0;ball=null;trail=[];golfer={x:b.x,z:b.z,a:aim};setMark(0,0,false);ph='aim';t=0;blocked=inTrees();tuneText();if(cut)Object.assign(cam,goal());hud();tellClub()}
 /* would the suggested shot hit a tree before it gets going? Then the Shot Tuning button mentions the punch */
@@ -751,7 +762,7 @@ function sunk(){const u=clamp(t/sink.spin),q=ph=='holed'?9:t-sink.spin,a=sink.a+
 const NAMES={'-4':'CONDOR!','-3':'ALBATROSS!','-2':'EAGLE!','-1':'BIRDIE!',0:'PAR',1:'BOGEY',2:'DOUBLE BOGEY'};
 function holed(gave){const p=par(),d=stroke-p,n=gave?stroke:stroke;R.s.push(n);const ace=n==1;ph='holed';t=0;shot=null;const nm=gave?'PICK UP':ace?'HOLE IN ONE!':NAMES[d]||'+'+d;say(nm,gave?'Shot limit reached':`${n} shot${n>1?'s':''} on a par ${p}`,2);snd(gave||d>1?'bad':d<0?ace||d<-1?'great':'good':'ok');
  if(ace)save.aces++;if(d==-1)save.feats[0]++;if(d<=-2)save.feats[1]++;if(d<0&&!still())for(let i=0;i<(d<-1||ace?150:80);i++)conf.push({x:Math.random()*W,y:-Math.random()*H*.6,v:H*(.18+Math.random()*.25),c:['#ff6b4a','#ffd84d','#fff','#7fd3e6','#f29ac0'][i%5],r:Math.random()*TAU,s:3+Math.random()*4});
- b={x:h.cup.x,z:h.cup.z,y:h.y(h.cup.x,h.cup.z)};golfer=null;cam.a+=0;stroke=0;R.i++;if(R.s.length>=R.n){save.round=null;keep()}else{b={x:0,z:0,y:0};stow()}R.i--;b={x:h.cup.x,z:h.cup.z,y:h.y(h.cup.x,h.cup.z)};tools(false)}
+ b={x:h.cup.x,z:h.cup.z,y:h.y(h.cup.x,h.cup.z)};golfer=null;cam.a+=0;stroke=0;if(R.mp){keep();tellMine();tools(false);return}R.i++;if(R.s.length>=R.n){save.round=null;keep()}else{b={x:0,z:0,y:0};stow()}R.i--;b={x:h.cup.x,z:h.cup.z,y:h.y(h.cup.x,h.cup.z)};tools(false)}
 /* the backswing. The club glides back at its own speed, up to where the finger has pulled (to), so a finger that drags or sticks on the glass doesn't make it jerk.
    v: club speed, f: finger speed, evened out. Once both have stopped, held counts up and the power drains. If the finger was only stuck and
    pulls on, the drained power comes back. at: the club is at the top. turn: how things stood when the finger started back up */
@@ -769,6 +780,7 @@ function goal(){const gy=(x,z)=>h.y(x,z);
   /* closes in as the ball gets near the hole */
   return {x:mixN(shot.from.x,mixN(B.x,h.cup.x,u*.6),m),z:mixN(shot.from.z,mixN(B.z,h.cup.z,u*.6),m),y:gy(b.x,b.z)*(1-u)+gy(h.cup.x,h.cup.z)*u,a:shot.dir,o:4.6-2.1*u,h:2.5-.9*u,f:.95,hz:.3-.18*u}}
  if(ph=='fly'||ph=='rest'){const B=ball0(),v=ball?Math.hypot(ball.vx,ball.vz):0,D=Math.hypot(h.cup.x-B.x,h.cup.z-B.z),ta=D>3&&(ph=='rest'||(ball&&ball.hits))?Math.atan2(h.cup.x-B.x,h.cup.z-B.z):v>1?Math.atan2(ball.vx,ball.vz):cam.a;if(t<.55&&ph=='fly')return {...addr(),y:gy(shot.from.x,shot.from.z)};const c=run(club(),clamp(shot.p*shot.k,0,1.12)).carry,u=clamp(c/120);return {x:B.x,z:B.z,y:Math.max(gy(B.x,B.z),B.y-1.5),a:ta,o:8+6*u,h:3.2+4*u,f:.95,hz:.32}}
+ const w=watched();if(w){const dx=h.cup.x-w.x,dz=h.cup.z-w.z;return {x:w.x,z:w.z,y:gy(w.x,w.z),a:Math.hypot(dx,dz)>1.5?Math.atan2(dx,dz):cam.a,o:12,h:4.2,f:.95,hz:.1}}
  if(ph=='drop'||ph=='holed')return {x:h.cup.x,z:h.cup.z,y:gy(h.cup.x,h.cup.z),a:cam.a,o:1.5,h:1.05,f:1,hz:-.28};
  return addr()}
 const ball0=()=>ball||b,addr=()=>{const f=shot&&(ph=='fly'||ph=='swing')?shot.from:b,a=shot&&ph=='fly'?golfer.a:aim,put=ci==PUT;return {x:f.x,z:f.z,y:h.y(f.x,f.z),a,o:put?4.3:5,h:put?2.25:1.95,f:.95,hz:put?.33:.41}};
@@ -792,7 +804,7 @@ let acc=0;function step(dt){clock+=dt;t+=dt;if(words){words.t+=dt;if(words.t>(wo
  for(const p of puff){p.t+=dt;p.vy-=9*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt}puff=puff.filter(p=>p.t<.9);for(const c of conf){c.y+=c.v*dt;c.r+=dt*5;c.x+=Math.sin(c.r)*.6}conf=conf.filter(c=>c.y<H+20);moveCam(dt)}
 const text=(s,x,y,sz,col='#fff',al='center',wt=800,f="'Barlow Condensed',Impact,sans-serif",ol=0)=>{g.font=`${wt} ${sz}px ${f}`;g.textAlign=al;g.lineJoin='round';if(ol){g.strokeStyle='#0c2b21';g.lineWidth=ol;g.strokeText(s,x,y+ol*.22);g.strokeText(s,x,y)}g.fillStyle=col;g.fillText(s,x,y)};
 function drawWords(){if(!words||bigMap)return;const u=clamp(words.t/.18),big=words.big,k=(1-u)*1.4+1,end=big==2?1:1-ease(clamp((words.t-(big?1.6:1.1))/.35)),sz=Math.min(big==2?86:big?62:50,W*1.55/Math.max(6,words.s.length)*(big==2?1.15:1));g.save();g.globalAlpha=u*end;g.translate(W/2,H*(big==2?.17:.2));g.rotate(-.1);g.scale(k,k);text(words.s,0,0,sz,words.s.endsWith('!')?'#ffd84d':'#fff','center',800,undefined,sz*.2);if(words.sub)text(words.sub,0,sz*.62,Math.max(19,sz*.32),'#fff','center',700,'Barlow,sans-serif',6);g.restore()}
-function drawBall(x,y,z,col){const q=PW(x,y+.03,z);if(q[3]<.4)return;const gy=h.y(x,z),s=PW(x,gy+.01,z);if(s[3]>.4){const r=Math.max(2.4,s[2]*.05);oval(g,s[0],s[1],r*1.3,r*.55,'rgba(10,30,15,.4)')}const r=Math.max(3.4,q[2]*.036);oval(g,q[0],q[1],r+1.4,r+1.4,'#12261d');oval(g,q[0],q[1],r,r,col||'#fff');oval(g,q[0]+r*.2,q[1]+r*.25,r*.7,r*.62,col?'#ff9a3d':'#dfe8ea');oval(g,q[0]-r*.12,q[1]-r*.15,r*.72,r*.68,col?'#ffd84d':'#fff')}
+function drawBall(x,y,z,col,mate){const q=PW(x,y+.03,z);if(q[3]<.4)return;const gy=h.y(x,z),s=PW(x,gy+.01,z);if(s[3]>.4){const r=Math.max(2.4,s[2]*.05);oval(g,s[0],s[1],r*1.3,r*.55,'rgba(10,30,15,.4)')}const r=Math.max(3.4,q[2]*.036);oval(g,q[0],q[1],r+1.4,r+1.4,'#12261d');oval(g,q[0],q[1],r,r,col||'#fff');oval(g,q[0]+r*.2,q[1]+r*.25,r*.7,r*.62,mate?dim(col,.82):col?'#ff9a3d':'#dfe8ea');oval(g,q[0]-r*.12,q[1]-r*.15,r*.72,r*.68,mate?col:col?'#ffd84d':'#fff')}
 /* the ball in the cup. Below the ground it only shows through the hole */
 function drawSunk(){const B=sunk(),y=h.y(h.cup.x,h.cup.z),c=PW(h.cup.x,y,h.cup.z),q=PW(B.x,y+B.y+.036,B.z),r=Math.max(3.4,q[2]*.036),R=c[2]*.09;if(c[3]<.4)return;g.save();
  if(B.y<0){const e=PW(h.cup.x,y,h.cup.z+.001),k=Math.abs(PW(h.cup.x+Math.sin(cam.a)*.09,y,h.cup.z+Math.cos(cam.a)*.09)[1]-e[1]);g.beginPath();g.ellipse(c[0],c[1],R,k,0,0,Math.PI);g.lineTo(c[0]-R,c[1]-R*3);g.lineTo(c[0]+R,c[1]-R*3);g.closePath();g.clip()}
@@ -802,7 +814,7 @@ function drawSunk(){const B=sunk(),y=h.y(h.cup.x,h.cup.z),c=PW(h.cup.x,y,h.cup.z
  for(let i=0;i<5;i++){const a=i*TAU/5+t*7*(ph=='drop'?1:0),d=r*.5;oval(g,q[0]+Math.cos(a)*d,q[1]+Math.sin(a)*d*.8,r*.09,r*.09,'#c3d0cc')}
  if(B.y<0){g.globalAlpha=clamp(-B.y/DEEP)*.45;oval(g,q[0],q[1],r+1.4,r+1.4,'#10231a')}g.restore()}
 function drawPin(){const y=h.y(h.cup.x,h.cup.z),q=PW(h.cup.x,y,h.cup.z);if(q[3]<1)return;if(q[2]>9){const r=.09,a=PW(h.cup.x,y,h.cup.z);g.fillStyle='#fff';const el=(R,c)=>{g.beginPath();for(let i=0;i<20;i++){const w=i/20*TAU,p=PW(h.cup.x+Math.cos(w)*R,y+.005,h.cup.z+Math.sin(w)*R);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.closePath();g.fillStyle=c;g.fill()};el(sink?.102:.13,'#f4fbf0');el(r,'#10231a')}
- if(ph=='holed'||ph=='drop'||(ph!='aim'&&ph!='swing'&&ph!='intro'&&shot&&shot.put))return;const hh=Math.max(30,q[2]*2.2),w=Math.max(1.6,q[2]*.03),x=q[0],top=q[1]-hh,fl=hh*.36,wv=Math.sin(clock*4)*fl*.06;
+ if(!watched()&&(ph=='holed'||ph=='drop')||(ph!='aim'&&ph!='swing'&&ph!='intro'&&shot&&shot.put))return;const hh=Math.max(30,q[2]*2.2),w=Math.max(1.6,q[2]*.03),x=q[0],top=q[1]-hh,fl=hh*.36,wv=Math.sin(clock*4)*fl*.06;
  g.strokeStyle='#12261d';g.lineWidth=w+2.4;g.lineCap='round';g.beginPath();g.moveTo(x,q[1]);g.lineTo(x,top);g.stroke();g.beginPath();g.moveTo(x,top);g.lineTo(x+fl*1.25,top+fl*.42+wv);g.lineTo(x,top+fl*.84);g.closePath();g.fillStyle='#ff6b4a';g.lineWidth=2.6;g.lineJoin='round';g.stroke();g.fill();g.strokeStyle='#fffdf4';g.lineWidth=w;g.beginPath();g.moveTo(x,q[1]);g.lineTo(x,top);g.stroke();}
 /* how far it is to the pin, and how far up or down. Drawn over the flight line */
 function pinText(){if(ph!='aim'&&ph!='swing'||ci==PUT)return;const q=PW(h.cup.x,h.y(h.cup.x,h.cup.z),h.cup.z);if(q[3]<1)return;const x=q[0],top=q[1]-Math.max(30,q[2]*2.2),D=Math.hypot(h.cup.x-b.x,h.cup.z-b.z);const up=Math.round(h.y(h.cup.x,h.cup.z)-b.y);text(Math.round(D)+' m',x,top-8,20,'#fff','center',800,undefined,5);if(up)text(`${Math.abs(up)} m ${up>0?'up':'down'}`,x,top-30,17,'#ffd84d','center',800,undefined,5)}
@@ -829,7 +841,7 @@ function drawPower(){const x=W-42,y0=H*.34,hh=H*.36,Y=p=>y0+hh*(1-p/1.12);g.glob
 const mapBox=()=>{const r=mapc.width/mapc.height;if(bigMap){const hh=Math.min(H-170,(W-32)/r),w=hh*r;return [(W-w)/2,44,w,hh]}const hh=Math.min(H*.27,178),w=Math.min(96,hh*r);return [W-w-10,10,w,w/r]};
 function drawMap(){const [x,y,w,k]=mapBox(),X=v=>x+(v-h.x0)/(h.x1-h.x0)*w,Y=v=>y+(h.z1-v)/(h.z1-h.z0)*k;if(bigMap){g.fillStyle='rgba(8,34,26,.75)';g.fillRect(0,0,W,H)}g.save();g.globalAlpha=bigMap?1:.94;g.beginPath();g.roundRect(x,y,w,k,8);g.save();g.clip();g.drawImage(mapc,x,y,w,k);for(const q of h.trees)if(q.H>5)oval(g,X(q.x),Y(q.z),bigMap?3.2:1.3,bigMap?3.2:1.3,q.k==9?'#3a7560':'#2f6b3a');g.restore();g.strokeStyle='#12382c';g.lineWidth=3;g.stroke();
  const B=ball0(),bx=X(B.x),by=Y(B.z);if(ph=='aim'){const p=pw||Math.min(1,WANT),D=far(p),F=ci==PUT?null:flight(p),end=F?F.end:[b.x+Math.sin(aim)*D,b.z+Math.cos(aim)*D];for(const [c,w] of [['#12261d',2.4],['#fff',0]]){g.strokeStyle=c;g.lineWidth=(bigMap?3:1.8)+w;g.setLineDash(w?[]:bigMap?[7,6]:[4,3]);g.beginPath();g.moveTo(bx,by);if(F)for(const q of F.pts)g.lineTo(X(q[0]),Y(q[2]));g.lineTo(X(end[0]),Y(end[1]));g.stroke()}g.setLineDash([]);oval(g,X(end[0]),Y(end[1]),bigMap?6:3.4,bigMap?6:3.4,'#ffd84d')}
- const s=bigMap?2.2:1,cx=X(h.cup.x),cy=Y(h.cup.z);g.strokeStyle='#12261d';g.lineWidth=1.6*s;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx,cy-10*s);g.stroke();g.fillStyle='#ff6b4a';g.beginPath();g.moveTo(cx,cy-10*s);g.lineTo(cx+7*s,cy-7*s);g.lineTo(cx,cy-4*s);g.fill();oval(g,bx,by,3.4*s,3.4*s,'#12261d');oval(g,bx,by,2.4*s,2.4*s,'#fff');g.restore();if(bigMap){text('Tap to go back',W/2,30,24,'#fff')}}
+ const s=bigMap?2.2:1,cx=X(h.cup.x),cy=Y(h.cup.z);g.strokeStyle='#12261d';g.lineWidth=1.6*s;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx,cy-10*s);g.stroke();g.fillStyle='#ff6b4a';g.beginPath();g.moveTo(cx,cy-10*s);g.lineTo(cx+7*s,cy-7*s);g.lineTo(cx,cy-4*s);g.fill();for(const p of matesOut()){const a=MP.m[p.k];oval(g,X(a.x),Y(a.z),3.4*s,3.4*s,'#12261d');oval(g,X(a.x),Y(a.z),2.4*s,2.4*s,TINT[p.k])}oval(g,bx,by,3.4*s,3.4*s,'#12261d');oval(g,bx,by,2.4*s,2.4*s,'#fff');g.restore();if(bigMap){text('Tap to go back',W/2,30,24,'#fff')}}
 function drawWind(){const s=Math.hypot(...wind),x=10,y=10;g.globalAlpha=.94;rr(g,x,y,108,44,9,'#12382c');g.globalAlpha=1;if(s<.4){text('No wind',x+54,y+29,20);return}const a=Math.atan2(wind[0],wind[1])-cam.a;g.save();g.translate(x+24,y+22);g.rotate(a);g.fillStyle=s>5?'#ff6b4a':'#ffd84d';g.beginPath();g.moveTo(0,-15);g.lineTo(10,1);g.lineTo(3.6,1);g.lineTo(3.6,14);g.lineTo(-3.6,14);g.lineTo(-3.6,1);g.lineTo(-10,1);g.closePath();g.fill();g.restore();text(Math.round(s*3.6)+' km/h',x+42,y+29,19,'#fff','left')}
 function drawGolfer(){if(!FIG.on||!golfer||ph=='intro'||ph=='drop'||ph=='holed')return;const da=golfer.a-cam.a;if(ph=='aim')golfer.a=aim;const put=ci==PUT,pose=keyPose(put?PT:SW,ph=='aim'?swing:swing),d=put?.9:.88,s=Math.sin(ph=='aim'?0:da),c=Math.cos(ph=='aim'?0:da),L=loc(golfer.x,h.y(golfer.x,golfer.z),golfer.z),ox=-d,oz=-.03,x=L[0]+ox*c+oz*s,z=L[2]+oz*c-ox*s;if(z+V.o<1.2||z+V.o>80)return;
  const fx=ph!='aim'||still()?0:Math.sin(clock*2.2)*.008,k={...pose,chest:[pose.chest[0],pose.chest[1]+fx,pose.chest[2]],head:[pose.head[0],pose.head[1]+fx,pose.head[2]]},v=V;V={...V,h:V.h-L[1]};const kd=put?2:ci<2?0:1,yaw=pose.yaw,eye=swing>.3&&!put?mixN(0,1.5,clamp((swing-.3)/.5)):0;FIG.add([x,z],k,look(R.who,{club:kd,len:put?.87:.9,mood:ph=='aim'&&pw>.02?3:0}),1,eye,{spin:ph=='aim'?0:da,px:H*V.f/(z+V.o)});FIG.flush();V=v}
@@ -837,7 +849,7 @@ const mixN=(a,b,u)=>a+(b-a)*u;
 function draw(){if(!W||!h)return;LAND.draw(clock);g.clearRect(0,0,W,H);if(document.body.classList.contains('play')){
   if(ph=='aim'&&ci==PUT)drawSlope();drawPin();if(ph=='aim')drawAim();pinText();
   if(trail.length>1&&ph!='aim'&&ph!='drop'&&ph!='holed'){const hot=shot&&shot.hot,P=onScreen(ball?[...trail,[ball.x,ball.y,ball.z]]:trail);g.globalAlpha=.85;ribbon(P,.5,hot?10:5,hot?'#ff6b4a':'#fff');if(hot)ribbon(P,.2,5,'#ffd84d');g.globalAlpha=1}
-  if(sink)drawSunk();else if(ph!='holed'&&ph!='intro'){const B=ball0();if(ball||ph!='rest')drawBall(B.x,B.y,B.z,shot&&shot.hot&&ph=='fly'?'#ff6b4a':0)}
+  drawMates();if(sink)drawSunk();else if(ph!='holed'&&ph!='intro'){const B=ball0();if(ball||ph!='rest')drawBall(B.x,B.y,B.z,shot&&shot.hot&&ph=='fly'?'#ff6b4a':0)}
   for(const p of puff){const q=PW(p.x,p.y,p.z);if(q[3]>1){const r=clamp(q[2]*.05,1.5,9)*(1-p.t);oval(g,q[0],q[1],r+1,r+1,'rgba(18,38,29,.5)');oval(g,q[0],q[1],r,r,p.col)}}
   drawGolfer();for(const c of conf){g.save();g.translate(c.x,c.y);g.rotate(c.r);g.fillStyle=c.c;g.fillRect(-c.s,-c.s*.5,c.s*2,c.s*Math.abs(Math.cos(c.r))+1);g.restore()}
   if(ph=='aim'||ph=='swing')drawPower();if(ph!='holed'&&ph!='drop'&&ph!='intro'){drawWind();drawMap()}
@@ -867,10 +879,10 @@ $('stage').addEventListener('pointerdown',down);addEventListener('pointermove',m
 let held=0;addEventListener('keydown',e=>{if(!R||!$('menu').hidden||/INPUT|SELECT/.test(e.target.tagName))return;if(ph=='aim'){if(e.key=='ArrowLeft')aim-=ci==PUT?.006:.012;else if(e.key=='ArrowRight')aim+=ci==PUT?.006:.012;else if(e.key=='ArrowUp')step2(-1);else if(e.key=='ArrowDown')step2(1);else if(e.key==' '&&!e.repeat&&e.target.tagName!='BUTTON'){held=clock;if(ci!=PUT)sw=newSwing(clamp(WANT,1,1.1))}else return;e.preventDefault()}});
 addEventListener('keyup',e=>{if(e.key==' '&&held&&ph=='aim'){const p=pw,late=sw&&sw.held>TOP?'Too late!':'';held=0;hit(Math.max(.03,p),0,0,late)}held=0});
 /* ---------- menus ---------- */
-const show=(id,title)=>{for(const k of ['home','crs','pick','make','how','set'])$(k).hidden=k!=id;$('title').textContent=title;$('menu').hidden=false;$('menu').scrollTop=0;held=0;tp=sw=null;if(ph=='aim')pw=swing=0;bigMap=false;$('board').hidden=true};
+const show=(id,title)=>{for(const k of ['home','fr','room','crs','pick','make','how','set'])$(k).hidden=k!=id;$('title').textContent=title;$('menu').hidden=false;$('menu').scrollTop=0;held=0;tp=sw=null;if(ph=='aim')pw=swing=0;bigMap=false;$('board').hidden=true};
 const total=c=>c.holes.reduce((a,q)=>[a[0]+q.par,a[1]+q.len],[0,0]),/* best scores are kept for each kind of ground and wind. Medium and breezy have the plain name, which is where scores from before there was a choice are */
  bestKey=(id,c)=>id+(c.ground=='medium'?'':'/'+c.ground)+(c.wind=='breezy'?'':'/'+c.wind),best=(id,v=save.best[bestKey(id,save.cond)])=>v!=null?`Best ${fmtPar(v)}`:'';
-function goHome(){show('home','Super Awesome Golf');document.body.classList.toggle('play',!!R&&ph!='idle');const r=save.round;$('resume').hidden=!r;if(r){const c=course(r.id);$('resume').innerHTML=`Resume ${c.n}<small>hole ${r.o+r.s.length+1}</small>`}
+function goHome(){if(MP)return showRoom();show('home','Super Awesome Golf');document.body.classList.toggle('play',!!R&&ph!='idle');const r=save.round;$('resume').hidden=!r;if(r){const c=course(r.id);$('resume').innerHTML=`Resume ${c.n}<small>hole ${r.o+r.s.length+1}</small>`}
  $('list').innerHTML='';for(const c0 of COURSES){const c=course(c0.id),[p,l]=total(c),e=document.createElement('button');e.className='quiet row';e.innerHTML=`<span><b>${c.n}</b><small>${c.d}</small></span><small>Par ${p}<br>${best(c.id)||(l/1000).toFixed(1)+' km'}</small>`;e.onclick=()=>openCourse(c.id);$('list').append(e)}
  $('who').innerHTML='';const im=portrait(picked(),1),w=person(picked());const cc=document.createElement('canvas');cc.width=cc.height=220;cc.getContext('2d').drawImage(im,0,0);$('who').append(cc);$('who').insertAdjacentHTML('beforeend',`<span><b>${nameOf(w)}</b><small>${w.t}</small></span><small>Change</small>`)}
 let shown=null,tellCourse;function openCourse(id){const c=course(id),[p,l]=total(c);shown=id;show('crs',c.n);pickCond();tellCourse=()=>$('ci').textContent=`${THEMES[c.t].n}. ${c.d}. Par ${p}, ${(l/1000).toFixed(1)} km.`+(best(id)?' '+best(id)+'.':'');tellCourse();$('rnd').hidden=!c.code;if(c.code)$('code').value=c.code;$('cm').textContent='';const G=$('maps');G.innerHTML='';
@@ -880,7 +892,8 @@ const WINDY={calm:'hardly any wind',breezy:'a breeze',strong:'a strong wind'},FD
 function pickCond(o){save.cond=fixCond({...save.cond,...o});keep();for(const e of $('cond').querySelectorAll('[data-k]')){const on=save.cond[e.dataset.k]==e.dataset.v;e.className=on?'':'quiet';e.setAttribute('aria-pressed',on)}$('fd').textContent=`${FD[save.cond.ground]}, with ${WINDY[save.cond.wind]}.`}
 for(const e of $('cond').querySelectorAll('[data-k]'))e.onclick=()=>{pickCond({[e.dataset.k]:e.dataset.v});tellCourse()};
 /* always something different from what is showing, and a new direction for the wind on every hole */
-$('mix').onclick=()=>{const all=Object.keys(FIRM).flatMap(ground=>Object.keys(WIND).map(wind=>({ground,wind}))).filter(o=>o.ground!=save.cond.ground||o.wind!=save.cond.wind);pickCond({...all[Math.random()*all.length|0],seed:newCode()});tellCourse()};
+const anyCond=now=>{const all=Object.keys(FIRM).flatMap(ground=>Object.keys(WIND).map(wind=>({ground,wind}))).filter(o=>o.ground!=now.ground||o.wind!=now.wind);return all[Math.random()*all.length|0]};
+$('mix').onclick=()=>{pickCond({...anyCond(save.cond),seed:newCode()});tellCourse()};
 $('go18').onclick=()=>begin(0,18);$('go9').onclick=()=>begin(0,9);$('go3').onclick=()=>begin(0,3);
 function begin(o,n){if(save.round&&!sure($('crs'),'This ends the round you have on the go. Tap again to start.'))return;startRound(shown,o,n)}
 let asked=0;function sure(el,msg){if(Date.now()-asked<6000){asked=0;return true}asked=Date.now();$('cm').textContent=msg;return false}
@@ -930,21 +943,169 @@ $('norm').onclick=()=>setMark(mark.x,mark.y,false);$('punch').onclick=()=>setMar
 $('prev').onclick=()=>step2(1);$('next').onclick=()=>step2(-1);
 /* the scorecard after each hole */
 function card(){const c=R.c,done=R.s.length>=R.n,q=c.holes[R.i],d=R.s[R.s.length-1]-q.par;words=null;$('bo').textContent=done?'Round finished':`Hole ${R.i+1}: ${q.n}`;$('bs').textContent=fmtPar(toPar());$('br').textContent=`${R.s.reduce((a,v)=>a+v,0)} shots`;
- const nine=(a,z)=>{let s='<table><tr><th>Hole</th>',p='<tr><th>Par</th>',m='<tr><th>You</th>',tp2=0,ts=0;for(let i=a;i<z;i++){const v=R.s[i-R.o],k=c.holes[i].par;tp2+=k;if(v)ts+=v;s+=`<td>${i+1}</td>`;p+=`<td>${k}</td>`;m+=`<td>${v?`<i class="${v-k<-1?'e':v<k?'b':v>k+1?'d':v>k?'o':''}">${v}</i>`:''}</td>`}return s+'<th></th></tr>'+p+`<th>${tp2}</th></tr>`+m+`<th>${ts||''}</th></tr></table>`};
+ const all=R.mp?MP.room.p.map(p=>[`<span class="who" style="background:${tint(p.k)}"></span> ${esc(p.name)}`,p.k==MP.k?R.s:p.s]):[['You',R.s]];
+ const nine=(a,z)=>{let s=(R.mp?'<table class="many">':'<table>')+'<tr><th>Hole</th>',p='<tr><th>Par</th>',tp2=0;for(let i=a;i<z;i++){const k=c.holes[i].par;tp2+=k;s+=`<td>${i+1}</td>`;p+=`<td>${k}</td>`;}const m=all.map(([n,S])=>{let m=`<tr><th>${n}</th>`,ts=0;for(let i=a;i<z;i++){const v=S[i-R.o],k=c.holes[i].par;if(v)ts+=v;m+=`<td>${v?`<i class="${v-k<-1?'e':v<k?'b':v>k+1?'d':v>k?'o':''}">${v}</i>`:''}</td>`}return m+`<th>${ts||''}</th></tr>`}).join('');return s+'<th></th></tr>'+p+`<th>${tp2}</th></tr>`+m+'</table>'};
  const e=R.o+R.n;$('bt').innerHTML=R.n<9?nine(R.o,e):nine(R.o,R.o+9)+(R.n>9?nine(9,18):'');
- let f='';if(done&&R.n==18){const v=toPar(),K=bestKey(R.id,R.cond),o=save.best[K];if(o==null||v<o){save.best[K]=v;keep();f=o==null?'Your first score here.':'New best!'}else f=`Your best here on ${R.cond.ground} ground with ${WINDY[R.cond.wind]} is ${fmtPar(o)}.`}if(done&&c.code)f+=` Course code ${c.code}.`;$('bf').textContent=f;$('nx').textContent=done?'Finish':`Hole ${R.i+2}: ${c.holes[R.i+1].n}`;$('board').hidden=false}
-$('nx').onclick=()=>{wake();$('board').hidden=true;words=null;if(R.s.length>=R.n){R=null;ph='idle';document.body.classList.remove('play');idle();goHome();return}R.i++;loadHole()};
+ let f='';if(done&&R.n==18){const v=toPar(),K=bestKey(R.id,R.cond),o=save.best[K];if(o==null||v<o){save.best[K]=v;keep();f=o==null?'Your first score here.':'New best!'}else f=`Your best here on ${R.cond.ground} ground with ${WINDY[R.cond.wind]} is ${fmtPar(o)}.`}if(done&&c.code)f+=` Course code ${c.code}.`;$('bf').textContent=f;$('nx').textContent=done?'Finish':`Hole ${R.i+2}: ${c.holes[R.i+1].n}`;$('nx').hidden=false;$('nw').hidden=true;$('board').hidden=false;if(R.mp)matesCard()}
+$('nx').onclick=()=>{wake();if(R.mp){nextMates();return}$('board').hidden=true;words=null;if(R.s.length>=R.n){R=null;ph='idle';document.body.classList.remove('play');idle();goHome();return}R.i++;loadHole()};
 /* the picture behind the menu */
 function idle(){const c=course(COURSES[0].id);h=bake(buildHole(c.holes[3],c.t,c.id+3));LAND.load(h);b={x:h.cup.x,z:h.cup.z-16,y:0};b.y=h.y(b.x,b.z);ph='idle';aim=0;Object.assign(cam,goal(),{o:26,h:7,hz:.32})}
+/* ---------- playing with friends ---------- */
+/* Everyone plays the hole at the same time on their own phone, and sees the others' balls. One phone is the host: it holds the room (who is in, the course,
+   the hole and every score) and sends it to the others whenever it changes. The others only talk to the host.
+   The phones talk straight to each other over WebRTC. The broker is PeerJS's free public server, which only introduces them. If two phones can't reach each other, the turn servers pass it on.
+   VER: two phones only play together if this matches. It changes by itself with anything that shapes a course. Raise the number when the messages change */
+const VER='1-'+Math.floor(rng([randomCourse,buildHole,bends,bake,JSON.stringify([THEMES,COURSES.map(c=>c.id+c.t+c.h),WIND,BEND,SWAY,CLIMB,DRIVE])].join())()*1e9),SEATS=4,NET={broker:'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.5',name:'super-awesome-golf-',ice:[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]},
+ TINT=['#ff6b4a','#ffd84d','#7fd3e6','#f29ac0'],HOLES=[3,9,18],esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),
+ rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),v=>(v%36).toString(36)).join(''),
+ nameOk=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,12),whole=(v,a,b)=>clamp(Math.round(+v)||0,a,b);
+/* a golfer is a place in WHO, or the data of one somebody made */
+const fixWho=w=>w&&typeof w=='object'?fixGolfer(w):whole(w,0,WHO.length-1),myWho=()=>fixWho(picked()),same=(a,b)=>JSON.stringify(a)==JSON.stringify(b);
+/* kept on the phone: who I am to a host, my name, and the last game, so it can be joined again */
+const FKEY=KEY+'-friends';let FR={id:rand(),name:'',last:null};try{FR={...FR,...JSON.parse(localStorage.getItem(FKEY)||'{}')}}catch(e){}
+const keepFR=()=>{try{localStorage.setItem(FKEY,JSON.stringify(FR))}catch(e){}},lastGame=()=>FR.last&&Date.now()-FR.last.t<12*36e5?FR.last:null;
+/* MP: the game with friends. room is what everyone sees. A player in it: k seat, who golfer, on connected, s scores, n shots so far on this hole, b where the ball lies */
+let MP=null,feedT=0;
+const MADEIT={'-4':'a condor','-3':'an albatross','-2':'an eagle','-1':'a birdie',0:'par',1:'a bogey',2:'a double bogey'},now=()=>performance.now()/1e3;
+const seat=k=>MP.room&&MP.room.p.find(p=>p.k==k),mine=()=>seat(MP.k),tint=k=>k==MP.k?'#ffffff':TINT[k],inYet=p=>p.s.length>MP.room.i,playersPar=p=>{const H=course(MP.room.c).holes;return p.s.reduce((a,v,i)=>a+v-H[i].par,0)},
+ names=a=>a.map(p=>p.name).join(a.length==2?' and ':', '),busy=()=>MP.room.p.filter(p=>p.on&&!inYet(p)),overall=()=>MP.room.i>=MP.room.n-1;
+/* the connection to the broker. hear gets 'READY', 'SHUT', or what the broker passed on and who sent it */
+function broker(id,token,hear){let done=false;const ws=new WebSocket(`${NET.broker}&id=${id}&token=${token}`),beat=setInterval(()=>o.send('HEARTBEAT'),5000),shut=()=>{if(done)return;done=true;clearInterval(beat);hear('SHUT')};
+ const o={send(type,dst,payload){if(ws.readyState==1)ws.send(JSON.stringify({type,dst,payload}))},close(){done=true;clearInterval(beat);ws.close()}};
+ /* it says nothing when a phone it still remembers comes back, so silence for a moment is a yes too */
+ let ready=0;const yes=()=>{if(!ready&&!done){ready=1;hear('READY')}};ws.onopen=()=>setTimeout(yes,1500);ws.onclose=ws.onerror=shut;
+ ws.onmessage=e=>{if(done)return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.type=='OPEN')yes();else if(m.type=='ID-TAKEN'||m.type=='ERROR'){done=true;clearInterval(beat);ws.close();hear(m.type)}else hear(m.type,m.src,m.payload)};return o}
+/* one line between two phones. send goes through the broker until the line is open */
+function line(send,open,hear,gone){const pc=new RTCPeerConnection({iceServers:NET.ice}),wait=[];let dc=null,over=false;
+ const L={seen:Date.now(),up:false,say(m){if(L.up)try{dc.send(JSON.stringify(m))}catch(e){}},end(){if(over)return;over=true;L.up=false;pc.close();gone(L)},
+  use(d){dc=d;d.onopen=()=>{L.up=true;L.seen=Date.now();open(L)};d.onclose=()=>L.end();d.onmessage=e=>{L.seen=Date.now();if(over||e.data.length>2e4)return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m&&m.t)hear(L,m)}},
+  async call(){L.use(pc.createDataChannel('golf'));await pc.setLocalDescription(await pc.createOffer());send('OFFER',{sdp:pc.localDescription})},
+  async got(type,p){try{if(type=='CANDIDATE'){if(pc.remoteDescription)await pc.addIceCandidate(p.candidate);else wait.push(p.candidate);return}await pc.setRemoteDescription(p.sdp);for(const c of wait.splice(0))await pc.addIceCandidate(c);if(type=='OFFER'){await pc.setLocalDescription(await pc.createAnswer());send('ANSWER',{sdp:pc.localDescription})}}catch(e){L.end()}}};
+ pc.ondatachannel=e=>L.use(e.channel);pc.onicecandidate=e=>{if(e.candidate&&!L.up)send('CANDIDATE',{candidate:e.candidate})};pc.onconnectionstatechange=()=>{if(pc.connectionState=='failed')L.end()};return L}
+/* ---- the host's side ---- */
+const newSeat=(k,name,who)=>({k,name:nameOk(name)||'Player '+(k+1),who:fixWho(who),on:true,s:[],n:0,b:null});
+function hostGame(old){FR.last=null;MP={host:true,code:old?old.code:newCode().slice(0,4),token:old?old.token:rand(),lines:new Map(),ids:old?old.ids:{0:FR.id},k:0,m:{},ready:false,
+  room:old?old.room:{v:VER,stage:'lobby',g:0,c:COURSES[0].id,cond:{...save.cond},n:9,i:0,p:[newSeat(0,FR.name,myWho())]}};
+ for(const p of MP.room.p)p.on=p.k==0;awake();showRoom();listen();tell()}
+function listen(){const M=MP;let br;try{br=broker(NET.name+M.code,M.token,(type,src,p)=>{if(MP!=M||M.br!=br)return;
+  if(type=='READY'){M.ready=true;return showIf()}
+  if(type=='SHUT'||type=='ERROR'||type=='ID-TAKEN'){M.br=null;M.ready=false;M.again=Date.now()+3000;if(type=='ID-TAKEN'&&M.room.stage=='lobby'&&M.room.p.length==1){M.code=newCode().slice(0,4);M.again=0;tell()}return showIf()}
+  if(type=='OFFER'){if(M.lines.size>=12&&!M.lines.has(src))return;const o=M.lines.get(src);if(o)o.end();const L=line((t,q)=>br.send(t,src,q),()=>{},hostHears,L=>{if(M.lines.get(src)==L)M.lines.delete(src);if(MP==M&&L.k!=null&&!L.old){const p=seat(L.k);if(p){p.on=false;if(M.room.stage=='lobby'){unseat(L.k)}tell()}}});M.lines.set(src,L);L.got(type,p)}
+  else if(type=='CANDIDATE'){const L=M.lines.get(src);if(L)L.got(type,p)}})}catch(e){M.again=Date.now()+5000}M.br=br}
+const unseat=k=>{MP.room.p=MP.room.p.filter(p=>p.k!=k);delete MP.ids[k]};
+function hostHears(L,m){const r=MP&&MP.host&&MP.room;if(!r)return;
+ if(m.t=='hi'){if(m.v!=VER)return L.say({t:'no',why:'One of you has an older version of the game. Close it, open it again, and retry.'});
+  const id=String(m.id).slice(0,40);let k=Object.keys(MP.ids).find(k=>MP.ids[k]==id);
+  if(k==0)return L.say({t:'no',why:'You are hosting this game on another screen.'});
+  if(k==null){if(r.stage!='lobby')return L.say({t:'no',why:'That game has already started.'});if(r.p.length>=SEATS)return L.say({t:'no',why:'That game already has four players.'});
+   k=[1,2,3].find(k=>!seat(k));MP.ids[k]=id;r.p.push(newSeat(k,m.name,m.who));r.p.sort((a,b)=>a.k-b.k)}
+  k=+k;for(const o of [...MP.lines.values()])if(o!=L&&o.k==k){o.old=1;o.end()}
+  L.k=k;const p=seat(k);p.on=true;p.name=nameOk(m.name)||p.name;p.who=fixWho(m.who);if(m.at)merge(p,m.at);return tell()}
+ const p=L.k!=null&&seat(L.k);if(!p)return;
+ if(m.t=='me'){merge(p,m);tell()}else if(m.t=='who'){p.who=fixWho(m.who);tell()}else if(m.t=='pos'){m={t:'pos',k:p.k,p:m.p};for(const o of MP.lines.values())if(o!=L)o.say(m);heard(m)}
+ else if(m.t=='bye'){L.old=1;if(r.stage=='lobby')unseat(L.k);else p.on=false;tell()}}
+/* a score only counts for the hole being played, and once it is in, it stays */
+function merge(p,m){const r=MP.room;if(r.stage!='play'||m.g!=r.g||m.i!=r.i||inYet(p))return;p.n=whole(m.n,0,30);p.b=spot(m.b,2);if(m.s!=null)p.s.push(whole(m.s,1,30))}
+const spot=(a,n)=>Array.isArray(a)&&a.length==n&&a.every(v=>Number.isFinite(v)&&Math.abs(v)<3000)?a.slice():null;
+/* sends the room to everyone, and keeps a copy in case this phone reloads */
+function tell(){FR.last={code:MP.code,host:true,token:MP.token,ids:MP.ids,room:MP.room,t:Date.now()};keepFR();for(const L of MP.lines.values())if(L.k!=null)L.say({t:'room',k:L.k,room:MP.room});news(JSON.parse(JSON.stringify(MP.room)))}
+function startMates(){const r=MP.room;r.p=r.p.filter(p=>p.on);for(const p of r.p)Object.assign(p,{s:[],n:0,b:null});r.stage='play';r.g=Date.now();r.i=0;r.cond={...r.cond,seed:newCode()};tell()}
+/* on to the next hole, or back to the lobby after the last. Anyone who hasn't finished is given the shot limit */
+function nextMates(){const r=MP.room;if(overall()){r.stage='lobby';for(const p of r.p.filter(p=>!p.on))unseat(p.k);for(const p of r.p)Object.assign(p,{s:[],n:0,b:null});return tell()}fillIn(r);r.i++;for(const p of r.p){p.n=0;p.b=null}tell()}
+const fillIn=r=>{const top=course(r.c).holes[r.i].par+6;for(const p of r.p)if(p.s.length<=r.i)p.s.push(top)};
+/* ---- everyone else's side ---- */
+function joinGame(code){MP={host:false,code,k:-1,room:null,m:{},tries:0};awake();dial();showRoom()}
+function dial(){const M=MP;M.since=Date.now();M.tries++;let L=null,br=null;const mineStill=()=>MP==M&&M.br==br;
+ const lost=()=>{if(!mineStill())return;br.close();M.br=null;M.line=null;M.up=false;M.again=Date.now()+(M.tries>3?6000:2000);if(!M.room&&M.tries>=2)return leave('Couldn\u2019t connect to the host. Being on the same Wi-Fi usually fixes it.');showIf();strip()};M.lost=lost;
+ try{br=broker(rand(),rand(),(type,src,p)=>{if(!mineStill()||M.up)return;
+  if(type=='READY'&&!L){L=M.line=line((t,q)=>br.send(t,NET.name+M.code,q),L=>{M.up=true;M.tries=0;br.close();L.say({t:'hi',v:VER,id:FR.id,name:FR.name,who:M.who=myWho(),at:myState()})},guestHears,()=>{if(M.line==L)lost()});L.call().catch(()=>L.end())}
+  else if(type=='ANSWER'||type=='CANDIDATE')L&&L.got(type,p);
+  else if(type=='EXPIRE'){if(!M.room)leave(`There is no game with the code ${M.code} right now.`);else L?L.end():lost()}
+  else if(type=='SHUT'||type=='ERROR'||type=='ID-TAKEN')L?L.end():lost()})}catch(e){M.again=Date.now()+5000}M.br=br}
+function guestHears(L,m){if(!MP||MP.line!=L)return;if(m.t=='no')return leave(String(m.why).slice(0,120));if(m.t=='end')return leave('The host ended the game.');
+ if(m.t=='pos')return heard(m);if(m.t!='room')return;const r=tidyRoom(m.room);if(!r||!r.p.some(p=>p.k==m.k))return;MP.k=m.k;FR.last={code:MP.code,host:false,t:Date.now()};keepFR();news(r)}
+/* never trust what comes down the line */
+function tidyRoom(r){if(!r||!COURSES.some(c=>c.id==r.c)&&!/^r-[A-Z0-9]{6}$/.test(r.c)||!HOLES.includes(r.n)||!Array.isArray(r.p))return null;const i=whole(r.i,0,r.n-1);
+ return {stage:r.stage=='play'?'play':'lobby',g:+r.g||0,c:r.c,cond:fixCond(r.cond),n:r.n,i,p:r.p.slice(0,SEATS).filter(p=>p&&p.k in TINT).map(p=>({...newSeat(+p.k,p.name,p.who),on:!!p.on,s:(Array.isArray(p.s)?p.s:[]).slice(0,i+1).map(v=>whole(v,1,30)),n:whole(p.n,0,30),b:spot(p.b,2)}))}}
+/* ---- both ---- */
+const myState=()=>R&&R.mp?{g:R.mp,i:R.i,n:stroke,b:[b.x,b.z],s:R.s.length>R.i?R.s[R.i]:null}:null;
+function tellMine(){if(!MP)return;const m=myState();if(MP.host){merge(seat(0),m);tell()}else if(MP.line)MP.line.say({t:'me',...m})}
+/* the room has changed */
+function news(r){const o=MP.seen;MP.seen=MP.room=r;if(o&&r.stage=='play'&&o.g==r.g)for(const p of r.p){const q=o.p.find(q=>q.k==p.k);if(!q||p.k==MP.k)continue;
+  if(q.on!=p.on)feed(p,p.on?'is back':'lost connection');if(p.s.length>q.s.length&&o.i==r.i&&q.s.length==r.i){const n=p.s[r.i],d=n-course(r.c).holes[r.i].par;feed(p,n==1?'got a hole in one!':MADEIT[d]?`made ${MADEIT[d]}`:`took ${n} shots`)}}
+ else if(!o||o.g!=r.g)MP.m={};
+ follow();strip();showIf();if(R&&R.mp&&!$('board').hidden)card()}
+/* brings this phone to where the room is */
+function follow(){const r=MP.room;if(!r)return;if(r.stage=='lobby'){if(R&&R.mp){offCourse();showRoom()}return}const p=mine();
+ if(!R||R.mp!=r.g){const inn=inYet(p);tp=sw=shot=words=null;startRound(r.c,0,r.n,{mp:r.g,s:p.s.slice(0,r.i),who:p.who,cond:r.cond,at:p.n&&p.b&&!inn?{x:p.b[0],z:p.b[1],n:p.n}:null});if(inn)allIn(p.s[r.i])}
+ else if(r.i==R.i&&inYet(p)&&R.s.length<=R.i){allIn(p.s[r.i]);say('PICKED UP','The host has ended the hole')}
+ else if(r.i>R.i&&!(ph=='holed'&&t<2.9)){const late=R.s.length<=R.i;R.s=p.s.slice(0,r.i);R.i=r.i;tp=sw=shot=words=null;held=0;bigMap=false;loadHole();if(late)say('PICKED UP','The others have moved on')}}
+/* finished with this hole without holing out on this screen */
+function allIn(n){R.s.push(n);tp=sw=shot=ball=null;ph='holed';t=9;stroke=0;b={x:h.cup.x,z:h.cup.z,y:h.y(h.cup.x,h.cup.z)};golfer=null;tools(false)}
+function offCourse(){R=null;ph='idle';words=null;shot=null;sink=null;$('board').hidden=true;tools(false);document.body.classList.remove('play');idle()}
+function leave(why=''){const M=MP;if(!M)return;MP=null;if(M.host){for(const L of M.lines.values()){L.say({t:'end'});L.old=1}setTimeout(()=>{for(const L of [...M.lines.values()])L.end()},400)}else if(M.line){const L=M.line;L.say({t:'bye'});setTimeout(()=>L.end(),400)}
+ if(M.br)M.br.close();if(M.lock)M.lock.release().catch(()=>{});FR.last=null;keepFR();$('feed').hidden=$('mates').hidden=true;if(R&&R.mp)offCourse();why?showFriends(why):goHome()}
+/* keeps the screen on, because a phone that goes to sleep drops out */
+async function awake(){const M=MP;try{const l=await navigator.wakeLock.request('screen');if(MP==M)M.lock=l;else l.release()}catch(e){}}
+let lastTick=0;function tick(){if(!MP)return;const n=Date.now(),L=MP.host?[...MP.lines.values()]:MP.line?[MP.line]:[];if(n-lastTick>4000)for(const l of L)l.seen=n;lastTick=n;
+ for(const l of L){if(n-l.seen>(l.up?10000:20000))l.end();else l.say({t:'ping'})}if(!MP)return;
+ if(!MP.br&&(MP.host||!MP.up)&&n>(MP.again||0))MP.host?listen():dial();else if(!MP.host&&!MP.up&&!MP.line&&n-MP.since>12000)MP.lost()}
+setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MP){awake();MP.again=0;tick()}});
+/* the others' balls. They glide after the last place we heard */
+let posT=0;function heard(m){const p=spot(m.p,3);if(!p||!seat(m.k)||m.k==MP.k)return;const a=MP.m[m.k]=MP.m[m.k]||{x:null,tr:[]};a.to=p;a.live=now()}
+function moveMates(dt){const r=MP.room;if(!r||!R||!R.mp||R.i!=r.i)return;posT+=dt;if(ph=='fly'&&ball&&posT>.1){posT=0;const p=[ball.x,ball.y,ball.z].map(v=>+v.toFixed(2)),m={t:'pos',k:0,p};if(MP.host)for(const L of MP.lines.values())L.say(m);else if(MP.line)MP.line.say(m)}
+ for(const p of r.p){const a=MP.m[p.k]=MP.m[p.k]||{x:null,tr:[]},live=a.live!=null&&now()-a.live<.7;if(p.k==MP.k||!p.on||inYet(p)||!live&&!(p.n&&p.b)){a.x=null;a.tr=[];if(!live)a.live=null;continue}
+  const q=live?a.to:[p.b[0],h.y(...p.b),p.b[1]],d=a.x==null?99:Math.hypot(q[0]-a.x,q[2]-a.z);if(d>(live?60:9)){[a.x,a.y,a.z]=q;a.tr=[]}else{const k=1-Math.exp(-dt*9);a.x+=(q[0]-a.x)*k;a.y+=(q[1]-a.y)*k;a.z+=(q[2]-a.z)*k}
+  if(live&&d>.3){a.tr.push([a.x,a.y,a.z]);if(a.tr.length>45)a.tr.shift()}else a.tr.splice(0,2)}}
+const matesOut=()=>MP&&R&&R.mp&&MP.room&&R.i==MP.room.i?MP.room.p.filter(p=>p.k!=MP.k&&MP.m[p.k]&&MP.m[p.k].x!=null):[];
+/* once you have holed out, the camera watches whoever is still playing */
+const watched=()=>ph=='holed'&&t>2.9?matesOut().map(p=>MP.m[p.k])[0]:null;
+function drawMates(){for(const p of matesOut()){const a=MP.m[p.k];if(a.tr.length>1){g.globalAlpha=.7;ribbon(onScreen(a.tr),.5,4,TINT[p.k]);g.globalAlpha=1}drawBall(a.x,a.y,a.z,TINT[p.k],1);const q=PW(a.x,a.y,a.z);if(q[3]>1)text(p.name,q[0],q[1]-Math.max(9,q[2]*.09)-4,16,TINT[p.k],'center',800,undefined,4)}}
+/* the row of players over the game */
+function strip(){const r=MP&&MP.room,on=!!(r&&r.stage=='play');$('mates').hidden=!on;if(!on)return;const down=!MP.host&&!MP.up;
+ $('mates').innerHTML=r.p.map(p=>`<span class="${p.on?'':'off'}"><i style="background:${tint(p.k)}"></i><b>${esc(p.name)}</b><small><em>${fmtPar(playersPar(p))}</em> ${down&&p.k!=MP.k?'\u2026':!p.on?'Offline':inYet(p)?`In for ${p.s[r.i]}`:`Shot ${p.n+1}`}</small></span>`).join('');
+ if(down){$('feed').textContent='Lost the host. Reconnecting\u2026 You can finish this hole.';$('feed').hidden=false;feedT=1e9}else if(feedT>1e8){feedT=0}}
+function feed(p,s){$('feed').innerHTML=`<b style="color:${TINT[p.k]}">${esc(p.name)}</b> ${s}`;$('feed').hidden=false;feedT=3.5}
+function matesFrame(dt){if(!MP)return;follow();moveMates(dt);if(!$('feed').hidden&&(feedT-=dt)<=0)$('feed').hidden=true}
+/* ---- screens ---- */
+const showIf=()=>{if(!$('room').hidden&&!$('menu').hidden)showRoom()};
+function showFriends(msg=''){show('fr','Play with friends');$('nm').value=FR.name;$('fm').textContent=msg;const l=lastGame();$('again2').hidden=!l;if(l)$('again2').textContent=`Go back to game ${l.code}`}
+const named=()=>{FR.name=nameOk($('nm').value);keepFR();if(FR.name)return true;$('fm').textContent='Type your name first, so the others know who you are.';$('nm').focus();return false};
+$('fri').onclick=()=>showFriends();$('hostb').onclick=()=>{if(named())hostGame()};
+$('joinb').onclick=()=>{const k=tidy($('jc').value).slice(0,4);if(!named())return;if(k.length<4){$('fm').textContent='Game codes have 4 letters or numbers.';$('jc').focus();return}const l=lastGame();l&&l.host&&l.code==k?hostGame(l):joinGame(k)};
+$('jc').onkeydown=e=>{if(e.key=='Enter')$('joinb').onclick()};$('again2').onclick=()=>{const l=lastGame();if(!l||!named())return;l.host?hostGame(l):joinGame(l.code)};
+function showRoom(){const r=MP.room,play=r&&r.stage=='play',fresh=$('room').hidden||$('menu').hidden,top=$('menu').scrollTop;if(fresh)show('room','');else $('menu').scrollTop=top;$('title').textContent=play?'Game with friends':MP.host?'Your game':'Joining a game';
+ if(r&&MP.k>=0&&mine()&&!play&&!same(MP.host?mine().who:MP.who,myWho())){MP.who=myWho();if(MP.host){mine().who=MP.who;return tell()}if(MP.line)MP.line.say({t:'who',who:MP.who})}
+ $('rcode').textContent=MP.code;$('rshare').hidden=play||!r;const boss=r&&r.p.find(p=>p.k==0);
+ $('rs').textContent=!r?'Finding the game\u2026':MP.host&&!MP.ready&&!play?'Getting the code ready\u2026':!MP.host&&!MP.up?'Reconnecting\u2026':play?`Hole ${r.i+1} of ${r.n}`:MP.host?r.p.length<2?'Send the code to up to three friends. Leave the game open while they join.':'Start when everyone is in.':`Waiting for ${boss?boss.name:'the host'} to start.`;
+ $('rp').innerHTML=r?r.p.map(p=>`<div><i style="background:${tint(p.k)}"></i><span><b>${esc(p.name)}</b><small>${esc(nameOf(person(p.who)))}</small></span><small>${!p.on?'Offline':play?fmtPar(playersPar(p)):p.k==0?'Host':'Ready'}</small></div>`).join('')+(play?'':'<div class="none">Free place</div>'.repeat(SEATS-r.p.length)):'';
+ const f=document.activeElement&&document.activeElement.dataset.o,c=r&&course(r.c),pick=(o,v,n,on)=>`<button data-o="${o}:${v}" class="${on?'':'quiet'}" aria-pressed="${!!on}">${esc(n)}</button>`;
+ $('ro').innerHTML=!r?'':MP.host&&!play?`<div class="two">${COURSES.map(q=>pick('c',q.id,q.n,q.id==r.c)).join('')+pick('c','new',c.code?c.n:'Random course',c.code)}</div><b>Fairways and greens</b><div class="three">${Object.keys(FD).map(k=>pick('ground',k,k[0].toUpperCase()+k.slice(1),k==r.cond.ground)).join('')}</div><b>Wind</b><div class="three">${Object.keys(WIND).map(k=>pick('wind',k,WIND[k].n,k==r.cond.wind)).join('')}</div><button class="quiet" data-o="mix:1">Random conditions</button><b>Length</b><div class="three">${HOLES.map(n=>pick('n',n,n+' holes',n==r.n)).join('')}</div>`:`<p>${esc(c.n)}, ${r.n} holes, ${r.cond.ground} ground, ${WINDY[r.cond.wind]}</p>`;
+ if(f){const e=$('ro').querySelector(`[data-o="${f}"]`);if(e)e.focus()}
+ $('rgo').hidden=!r||!play&&!MP.host;$('rgo').disabled=!play&&MP.host&&r&&r.p.length<2;$('rgo').textContent=play?'Back to the game':'Start the game';$('rwho').hidden=!r||play;$('rleave').textContent=MP.host?'End the game for everyone':'Leave the game'}
+$('ro').onclick=e=>{const q=e.target.closest('[data-o]');if(!q||!MP||!MP.host)return;const [o,v]=q.dataset.o.split(':'),r=MP.room;if(o=='c')r.c=v=='new'?'r-'+newCode():v;if(o=='ground'||o=='wind')r.cond[o]=v;if(o=='mix'){const c=anyCond(r.cond);r.cond.ground=c.ground;r.cond.wind=c.wind}if(o=='n')r.n=+v;tell()};
+$('rgo').onclick=()=>{if(!MP||!MP.room)return;if(MP.room.stage=='play'){$('menu').hidden=true;full();return}if(MP.room.p.length>1)startMates()};
+$('rwho').onclick=()=>$('who').onclick();$('rhow').onclick=()=>$('howb').onclick();$('rset').onclick=()=>$('setb').onclick();
+let leaving=0;$('rleave').onclick=()=>{if(MP.room&&MP.room.p.length>1&&Date.now()-leaving>5000){leaving=Date.now();$('rleave').textContent='Tap again to leave';return}leaving=0;leave()};
+$('rshare').onclick=async()=>{const s=`Play Super Awesome Golf with me. Game code: ${MP.code}`,url=location.href.split('#')[0]+'#join='+MP.code;try{if(navigator.share)try{await navigator.share({text:s,url});return}catch(e){if(e.name=='AbortError')return}await navigator.clipboard.writeText(s+' '+url);$('rs').textContent='Copied. Paste it to your friends.'}catch(e){$('rs').textContent='Your phone blocked sharing. Tell them the code '+MP.code+'.'}};
+/* the card after a hole, with everyone on it */
+function matesCard(){const r=MP.room;if(!r||r.i!=R.i)return;const wait=busy().filter(p=>p.k!=MP.k),gone=r.p.filter(p=>!p.on&&!inYet(p)),done=overall(),all=!wait.length,boss=r.p.find(p=>p.k==0),A=r.p.filter(p=>!done||!all||inYet(p)).map(p=>[playersPar(p),p]).sort((a,b)=>a[0]-b[0]);
+ let s='';if(done&&all){const w=A.filter(a=>a[0]==A[0][0]&&inYet(a[1])).map(a=>a[1]);const next=A.find(a=>a[0]>A[0][0]);$('bo').textContent=w.length>1?`${names(w)} tie`:`${w[0].k==MP.k?'You win':w[0].name+' wins'}${next?` by ${next[0]-A[0][0]} shot${next[0]-A[0][0]>1?'s':''}`:''}!`}
+ if(wait.length)s=`Waiting for ${names(wait)} to finish.`;else if(gone.length&&!done)s=`${names(gone)} ${gone.length>1?'are':'is'} offline and will get the shot limit.`;if(all&&!MP.host)s=`Waiting for ${boss.name} to ${done?'start another game':'go to the next hole'}.`;$('bf').textContent=s;
+ $('nx').hidden=!MP.host||!all;if(done)$('nx').textContent='Back to the lobby';$('nw').hidden=!MP.host||all;$('nw').textContent=Date.now()-skip<5000?'Tap again. They get the shot limit':`Go on without ${names(wait)}`}
+let skip=0;$('nw').onclick=()=>{if(Date.now()-skip>5000){skip=Date.now();matesCard();return}skip=0;const r=MP.room;if(overall()){fillIn(r);tell()}else nextMates()};
+/* a link that somebody shared */
+function invited(){const m=/^#join=([a-z0-9]{4})$/i.exec(location.hash);if(!m||MP)return false;location.hash='';showFriends('Type your name, then tap Join.');$('jc').value=tidy(m[1]);return true}
+addEventListener('hashchange',invited);
 /* ---------- running ---------- */
 let dpr=1,last=0,slow=[],q2=1;function size(){const s=$('stage');W=s.clientWidth;H=s.clientHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);lnd.width=W*dpr*q2;lnd.height=H*dpr*q2}
 new ResizeObserver(size).observe($('stage'));
-function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(document.hidden)return;const open=!$('menu').hidden;
+function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(document.hidden)return;matesFrame(dt);const open=!$('menu').hidden;
  if(!open||ph=='idle'){if(ph!='idle'){if(held&&ph=='aim'&&!sw){pw=1.1*(.5-.5*Math.cos((clock-held)*2.4));swing=-Math.min(1,pw)}step(dt)}else{clock+=dt;V={s:1,o:cam.o,h:cam.h,f:cam.f,hz:cam.hz,x:0,fk:0,near:1,cut:4};if(!still())cam.a=Math.sin(clock*.12)*.35}draw();
   /* drop the scenery's sharpness if the phone can't keep up */
   slow.push(dt);if(slow.length>=90){const m=slow.sort((a,b)=>a-b)[45]*1000;slow=[];if(m>26&&q2>.5){q2-=.25;size()}else if(m>26)FIG.slow(m)}}}
 const ok3=LAND.init(lnd);size();if(!ok3){$('fnote').hidden=false;$('fnote').textContent='This game needs WebGL 2, which this browser has turned off or doesn\u2019t have. Try it in Chrome or Safari.'}
-idle();goHome();if(!save.noHow&&!save.round){show('how','How to play');$('nohow').checked=false}
+idle();goHome();if(!invited()&&!save.noHow&&!save.round){show('how','How to play');$('nohow').checked=false}
 {const x=$('splash'),off=()=>{x.classList.add('off');setTimeout(()=>x.remove(),400)},n=setTimeout(off,4300);x.onclick=()=>{clearTimeout(n);wake();off()}}
 if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 requestAnimationFrame(loop);
