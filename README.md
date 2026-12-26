@@ -23,9 +23,13 @@ Distances are in `CLUBS`, bounce and roll in `SURF` and `FIRM` (soft, medium and
 
 Swing timing is `BACK` (seconds for a full backswing), `TOP` (how long you can wait at the top for free) and `kept` (how fast the power drains after that). `backswing` runs it each frame. `SMOOTH` is how far the club trails the finger, which evens out a finger that drags or sticks on the glass. Power that drained while the finger was stuck comes back when it moves on.
 
+## Conditions
+
+Each round has its own conditions, also plain data: `{ground, wind, seed}`. `FIRM` holds the kinds of ground and `WIND` the strengths of wind. The seed decides which way the wind blows on each hole, so the same course and conditions always play the same. `fixCond` makes any such data safe to use.
+
 ## Golfers
 
-The six golfers and their strengths are in `WHO`. They are drawn by `FIG`, which comes from Super Awesome Cricket with the bat swapped for clubs. The scenery is drawn by `LAND`. Both need WebGL2.
+The six ready-made golfers and their strengths are in `WHO`. Players can also create their own. A created golfer is plain data: a name, a number for each part of the look (`PARTS`) and 1 to 5 points for each skill (`SKILLS`, 15 points to spend, where 3 is average). `fixGolfer` makes any such data safe to use, `person` turns it into a golfer the game can play, and they are saved in `save.mine`. All golfers are drawn by `FIG`, which comes from Super Awesome Cricket with the bat swapped for clubs. The scenery is drawn by `LAND`. Both need WebGL2.
 
 ## Saving
 
