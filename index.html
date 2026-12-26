@@ -975,12 +975,12 @@ function broker(id,token,hear){let done=false;const ws=new WebSocket(`${NET.brok
  /* it says nothing when a phone it still remembers comes back, so silence for a moment is a yes too */
  let ready=0;const yes=()=>{if(!ready&&!done){ready=1;hear('READY')}};ws.onopen=()=>setTimeout(yes,1500);ws.onclose=ws.onerror=shut;
  ws.onmessage=e=>{if(done)return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.type=='OPEN')yes();else if(m.type=='ID-TAKEN'||m.type=='ERROR'){done=true;clearInterval(beat);ws.close();hear(m.type)}else hear(m.type,m.src,m.payload)};return o}
-/* one line between two phones. send goes through the broker until the line is open */
-function line(send,open,hear,gone){const pc=new RTCPeerConnection({iceServers:NET.ice}),wait=[];let dc=null,over=false;
+/* one line between two phones. post goes through the broker until the line is open. The broker hangs up on messages that don't have all the fields PeerJS sends, so they are all here */
+function line(post,open,hear,gone){let id='dc_'+rand();const send=(t,q)=>post(t,{...q,type:'data',connectionId:id});const pc=new RTCPeerConnection({iceServers:NET.ice}),wait=[];let dc=null,over=false;
  const L={seen:Date.now(),up:false,say(m){if(L.up)try{dc.send(JSON.stringify(m))}catch(e){}},end(){if(over)return;over=true;L.up=false;pc.close();gone(L)},
   use(d){dc=d;d.onopen=()=>{L.up=true;L.seen=Date.now();open(L)};d.onclose=()=>L.end();d.onmessage=e=>{L.seen=Date.now();if(over||e.data.length>2e4)return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m&&m.t)hear(L,m)}},
-  async call(){L.use(pc.createDataChannel('golf'));await pc.setLocalDescription(await pc.createOffer());send('OFFER',{sdp:pc.localDescription})},
-  async got(type,p){try{if(type=='CANDIDATE'){if(pc.remoteDescription)await pc.addIceCandidate(p.candidate);else wait.push(p.candidate);return}await pc.setRemoteDescription(p.sdp);for(const c of wait.splice(0))await pc.addIceCandidate(c);if(type=='OFFER'){await pc.setLocalDescription(await pc.createAnswer());send('ANSWER',{sdp:pc.localDescription})}}catch(e){L.end()}}};
+  async call(){L.use(pc.createDataChannel('golf'));await pc.setLocalDescription(await pc.createOffer());send('OFFER',{sdp:pc.localDescription,label:id,reliable:true,serialization:'json'})},
+  async got(type,p){try{if(type=='CANDIDATE'){if(pc.remoteDescription)await pc.addIceCandidate(p.candidate);else wait.push(p.candidate);return}if(type=='OFFER')id=String(p.connectionId);await pc.setRemoteDescription(p.sdp);for(const c of wait.splice(0))await pc.addIceCandidate(c);if(type=='OFFER'){await pc.setLocalDescription(await pc.createAnswer());send('ANSWER',{sdp:pc.localDescription})}}catch(e){L.end()}}};
  pc.ondatachannel=e=>L.use(e.channel);pc.onicecandidate=e=>{if(e.candidate&&!L.up)send('CANDIDATE',{candidate:e.candidate})};pc.onconnectionstatechange=()=>{if(pc.connectionState=='failed')L.end()};return L}
 /* ---- the host's side ---- */
 const newSeat=(k,name,who)=>({k,name:nameOk(name)||'Player '+(k+1),who:fixWho(who),on:true,s:[],n:0,b:null});
