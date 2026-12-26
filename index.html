@@ -32,6 +32,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 [hidden]{display:none!important}
 #clubs{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:grid;grid-template-columns:52px 136px 52px;background:#12382c;border-radius:12px;padding:4px;align-items:center;text-align:center}#clubs button{padding:0;font-size:26px;line-height:1}#clubs b{display:block;font:800 23px/1.05 'Barlow Condensed',Impact,sans-serif}#clubs small{font-size:14px;line-height:1.2;color:#b9d3c9;display:block}
 .ball{position:relative;border-radius:50%;border:3px solid #12261d;background:radial-gradient(circle,#b9c7c2 0 18%,transparent 23%) 50% 50%/12px 12px,radial-gradient(circle at 35% 30%,#fff,#f1f5f3 50%,#c3d0cc);padding:0;touch-action:none}
+#tap{position:absolute;left:10px;bottom:78px;min-height:56px;padding:6px 22px;border:2px solid #12261d;border-radius:12px;font:800 26px/1 'Barlow Condensed',Impact,sans-serif}
 #spin{position:absolute;left:10px;bottom:78px;min-height:48px;padding:6px 14px;background:var(--board);color:#fff;border:2px solid #24594a;border-radius:12px;font:800 20px/1.05 'Barlow Condensed',Impact,sans-serif;text-align:left}#spin small{display:block;font:700 14px/1.2 Barlow,sans-serif;color:var(--sun)}#spin small:empty{display:none}#spin.on{border-color:var(--sun)}
 .dot{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;border-radius:50%;background:var(--hot);border:2px solid #12261d;transform:translate(-50%,-50%);pointer-events:none}
 #shape{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(320px,calc(100% - 20px));background:var(--board);border-radius:14px;padding:12px 14px;display:grid;gap:8px;z-index:2;text-align:center}#sn{font:800 26px/1 'Barlow Condensed',Impact,sans-serif;color:var(--sun)}
@@ -85,7 +86,7 @@ h1{font:800 42px/1.05 'Barlow Condensed',Impact,sans-serif;margin:0;text-wrap:ba
 <header><div id="score">E</div><div id="need" aria-live="polite"></div><button id="pause" class="quiet">Menu</button><div id="info"></div><div id="mates" hidden></div></header>
 <div id="stage"><canvas id="land" aria-hidden="true"></canvas><canvas id="c" aria-label="Golf hole. Drag sideways to aim, pull down for the backswing and flick up when the club gets to the top. Or use the arrow keys to aim and change club, and hold then let go of space to hit."></canvas>
 <div id="clubs" hidden><button id="prev" class="quiet" aria-label="Shorter club">&minus;</button><div aria-live="polite"><b id="cn"></b><small id="cd"></small></div><button id="next" class="quiet" aria-label="Longer club">+</button></div>
-<button id="spin" hidden>Shot Tuning<small id="st"></small></button>
+<button id="tap" hidden>Tap in</button><button id="spin" hidden>Shot Tuning<small id="st"></small></button>
 <div id="shape" hidden><b id="sn" aria-live="polite">Straight</b><div class="three" role="group" aria-label="Kind of shot"><button id="norm" aria-pressed="true">Full shot</button><button id="punch" class="quiet" aria-pressed="false">Punch</button><button id="flop" class="quiet" aria-pressed="false">Flop</button></div><div id="pad"><span>Topspin</span><span>Draw</span><div id="bigball" class="ball" tabindex="0" role="group" aria-label="Drag the marker, or use the arrow keys"><i id="dot" class="dot"></i></div><span>Fade</span><span>Backspin</span></div><div class="two"><button id="s0" class="quiet">Reset</button><button id="sok">Done</button></div></div>
 <div id="board" role="status" hidden><p id="bo"></p><div id="bh"><b id="bs"></b><p id="br"></p></div><div id="bt"></div><p id="bf"></p><button id="nx">Next hole</button><button id="nw" class="quiet" hidden></button></div>
 <div id="feed" role="status" hidden></div><div id="turn" hidden></div>
@@ -102,8 +103,8 @@ h1{font:800 42px/1.05 'Barlow Condensed',Impact,sans-serif;margin:0;text-wrap:ba
 <div id="how" hidden><h2>Hitting</h2><ul><li><b>Aim:</b> drag left or right</li><li><b>Backswing:</b> pull down to the flag on the bar</li><li><b>Hit:</b> flick straight up as soon as the club gets to the top</li><li><b>Timing:</b> go early and you get less power. Wait at the top and it drains fast</li></ul>
 <h2>Where it lies</h2><ul><li><b>Fairway:</b> the ball rolls on. Rough stops it quickly</li><li><b>Conditions:</b> choose the ground and wind before a round, or tap Random conditions. Hard ground bounces higher and rolls further, and greens are faster</li><li><b>Light rough:</b> the strip beside the fairway costs a little. Deep rough costs more, and a bunker most of all</li><li><b>Fringe:</b> the strip round the green. You can putt from it, but it slows the ball a bit</li><li>The ring where you're aiming gets bigger when the shot could stray</li></ul>
 <h2>Shaping a shot</h2><ul><li>Tap <b>Shot Tuning</b> before you swing, then drag the marker on the ball</li><li><b>Left is a draw, right is a fade:</b> the ball sets off to one side and curls back to where you aim</li><li><b>Top is topspin:</b> flies lower and runs on. <b>Bottom is backspin:</b> flies higher and stops quickly</li><li>Anywhere in between mixes the two</li><li><b>Punch:</b> a low, softer shot that stays under the branches and runs. Use it to get out of trees</li><li><b>Flop:</b> goes very high and stops where it lands. Use it from a bunker or over a rise. It doesn't go far</li></ul>
-<h2>In the air</h2><ul><li>The line shows the flight to expect without wind</li><li><b>Trees:</b> trunks bounce the ball off. Leaves stop it and it drops</li><li><b>Curve:</b> swipe left or right to bend the ball</li><li><b>On Fire:</b> three perfect shots in a row make the next one go 10% further</li></ul>
-<h2>On the green</h2><ul><li>No rush here: pull down for power, then flick up</li><li>Dots run downhill. Red is steep</li><li>Uphill needs more power than the flag shows</li><li>Hit it too hard and it can run round the lip and come out</li></ul>
+<h2>In the air</h2><ul><li>The line shows the flight to expect without wind</li><li><b>Trees:</b> trunks bounce the ball off. In the branches it's even odds: the ball slips through a bit slower, or hits one and flies off</li><li><b>Curve:</b> swipe left or right to bend the ball</li><li><b>On Fire:</b> three perfect shots in a row make the next one go 10% further</li></ul>
+<h2>On the green</h2><ul><li>No rush here: pull down for power, then flick up</li><li>Dots run downhill. Red is steep</li><li>Uphill needs more power than the flag shows</li><li>Within 4 feet, <b>Tap in</b> knocks it in for one shot</li><li>Hit it too hard and it can run round the lip and come out</li></ul>
 <label><input type="checkbox" id="nohow"> Don't show this again</label><button id="howok">Got it</button></div>
 <div id="set" hidden><button id="sndb" class="quiet">Sound on</button><button id="fxb" class="quiet">Effects on</button><button id="fulb" class="quiet">Full screen</button><p id="rec"></p><button class="quiet back">Back</button></div>
 </div></div>
@@ -302,10 +303,18 @@ const BACK=.62,TOP=.1,SMOOTH=.14,kept=s=>s<=TOP?1:.25+.75*Math.exp((TOP-s)/.25);
 const RUNS={},FLAT=s=>({y:()=>0,slope:()=>[0,0],lie:()=>s});
 /* the shape of each tall tree, as parts of its height: where the leaves start and stop, how wide they are, and whether they narrow to a point */
 const CROWN={0:[.5,.97,.28],1:[.24,.97,.29],2:[.13,.95,.29,1],3:[.5,.94,.3],9:[.13,.95,.29,1],11:[.5,.97,.28],12:[.34,.97,.32]},TRUNK=.45;
-/* trunks bounce the ball off. Leaves and branches take nearly all its speed, so it drops. A trunk the ball started right beside doesn't count */
-function hitTree(b,dt,trees){let ev='';if(b.leaf)b.leaf=Math.max(0,b.leaf-dt);for(const t of trees){if(!t.hit)continue;const dx=b.x-t.x,dz=b.z-t.z,far=t.H*.33;if(dx>far||dx<-far||dz>far||dz<-far)continue;const d=Math.hypot(dx,dz),u=(b.y-t.y)/t.H,[lo,hi,w,cone]=CROWN[t.k]||CROWN[1];
+/* trunks bounce the ball off. A trunk the ball started right beside doesn't count.
+   Each time the ball goes in among the branches there is an even chance of each: it slips through a bit slower, or it hits one and flies off somewhere else */
+const TREE={through:.8,off:.5,hit:.5};
+/* off a branch: turned at least a quarter of the way round, up or down */
+function ricochet(b){const a=(Math.random()<.5?-1:1)*(.8+Math.random()*2),c=Math.cos(a),q=Math.sin(a),x=b.vx,v=Math.hypot(b.vx,b.vz),k=TREE.off*(.8+Math.random()*.4);b.vx=(x*c+b.vz*q)*k;b.vz=(b.vz*c-x*q)*k;b.vy=b.vy*.3+(Math.random()-.4)*Math.min(5,v*.3);b.curve=0;b.tree.hit=0;return 'branch'}
+function hitTree(b,dt,trees){let ev='',inside=0;for(const t of trees){if(!t.hit)continue;const dx=b.x-t.x,dz=b.z-t.z,far=t.H*.33;if(dx>far||dx<-far||dz>far||dz<-far)continue;const d=Math.hypot(dx,dz),u=(b.y-t.y)/t.H,[lo,hi,w,cone]=CROWN[t.k]||CROWN[1];
   if(d<TRUNK&&u<lo+.15&&Math.hypot(t.x-b.x0,t.z-b.z0)>1){const nx=dx/(d||1),nz=dz/(d||1),vn=b.vx*nx+b.vz*nz;b.x=t.x+nx*TRUNK;b.z=t.z+nz*TRUNK;if(vn<0){b.vx=(b.vx-1.5*vn*nx)*.85;b.vz=(b.vz-1.5*vn*nz)*.85;b.vy*=.8;b.curve=0;if(vn<-.6)ev='trunk'}}
-  else if(u>lo&&u<hi&&d<t.H*w*(cone?1.1-(u-lo)/(hi-lo):1)){if(!b.leaf)ev=ev||'leaves';b.leaf=.4;const k=Math.exp(-dt*12);b.vx*=k;b.vz*=k;b.vy*=b.vy>0?k:Math.exp(-dt*1.2);b.curve=0}}
+  else if(u>lo&&u<hi&&d<t.H*w*(cone?1.1-(u-lo)/(hi-lo):1)){inside=1;
+   /* hit: seconds until it meets the branch, or 0 if it goes through */
+   if(!b.tree||b.tree.t!=t){const v=Math.hypot(b.vx,b.vy,b.vz)||1;b.tree={t,hit:Math.random()<TREE.hit?.001+Math.random()*t.H*w*.7/v:0};if(!b.tree.hit){b.vx*=TREE.through;b.vz*=TREE.through;b.vy*=TREE.through;b.curve*=.5;ev=ev||'leaves'}}
+   else if(b.tree.hit&&(b.tree.hit-=dt)<=0)ev=ricochet(b)}}
+ if(!inside&&b.tree){if(b.tree.hit)ev=ricochet(b);b.tree=null}
  return ev}
 /* moves the ball on by dt. Returns what happened, if anything */
 function stepBall(b,dt,E,wind=[0,0],cup,trees){if(b.rim)return rimStep(b,dt,E,cup);const px=b.x,pz=b.z;let ev='';
@@ -359,7 +368,7 @@ const PAST=.35,puttSpeed=d=>Math.sqrt(2*SURF.green.r*d);
 function plan(h,b){const lie=h.lie(b.x,b.z),dx=h.cup.x-b.x,dz=h.cup.z-b.z,D=Math.hypot(dx,dz);
  if(lie=='green'||(D<16&&lie=='fringe')){const rg=RANGES.find(r=>r>=D*1.2)||RANGES[3];return {c:CLUBS[PUT],x:h.cup.x,z:h.cup.z,D,range:rg,k:LIE[lie](CLUBS[PUT]),p:Math.min(1.05,(D+PAST)/(rg*LIE[lie](CLUBS[PUT]))),surf:'green'}}
  const ok=CLUBS.filter(c=>c.i<PUT&&(c.i>0||lie=='tee')),fit=(d,s)=>{for(let i=ok.length-1;i>=0;i--)if(run(ok[i],LIE[lie](ok[i]),s).total>=d)return ok[i];return ok[0]},top=run(ok[0],LIE[lie](ok[0]),'green').total;
- const open=p=>{const d=Math.hypot(p.x-b.x,p.z-b.z),c=fit(d,'fair'),k=LIE[lie](c),B=launch({x:b.x,y:h.y(b.x,b.z),z:b.z},c,need(c,d,'fair',k),k,Math.atan2(p.x-b.x,p.z-b.z),0,0);for(let i=0;i<2400;i++){const e=stepBall(B,1/60,h,[0,0],null,h.trees);if(/trunk|leaves|water/.test(e))return false;if(e=='stop')break}return !/sand|out/.test(h.lie(B.x,B.z))};
+ const open=p=>{const d=Math.hypot(p.x-b.x,p.z-b.z),c=fit(d,'fair'),k=LIE[lie](c),B=launch({x:b.x,y:h.y(b.x,b.z),z:b.z},c,need(c,d,'fair',k),k,Math.atan2(p.x-b.x,p.z-b.z),0,0);for(let i=0;i<2400;i++){const e=stepBall(B,1/60,h,[0,0],null,h.trees);if(/trunk|leaves|branch|water/.test(e))return false;if(e=='stop')break}return !/sand|out/.test(h.lie(B.x,B.z))};
  let x=h.cup.x,z=h.cup.z,surf='green',d=D;if(D>top){surf='fair';const far=run(ok[0],LIE[lie](ok[0])).total;let s=h.near(b.x,b.z)[0];while(s<h.L){const p=h.at(s);if(Math.hypot(p.x-b.x,p.z-b.z)>=far-2)break;s+=3}
   const good=v=>{const p=h.at(v);return h.d(p.x,p.z,3)>9&&h.d(p.x,p.z,2)>4&&h.d(p.x,p.z,0)<-3};let t=s;while(t>s-90&&!good(t))t-=4;if(good(t))s=t;
   /* shorter if trees are in the way, or if it would run into sand or water */
@@ -734,7 +743,7 @@ const stow=()=>{if(R&&R.mp){tellMine();return}save.round=R?{id:R.id,o:R.o,n:R.n,
 /* gets ready for the next shot */
 function setup(cut){pl=plan(h,b);ci=pl.c.i;aim=Math.atan2(pl.x-b.x,pl.z-b.z);pw=swing=0;sw=null;steer=0;ball=null;trail=[];golfer={x:b.x,z:b.z,a:aim};setMark(0,0,'');ph='aim';t=0;hint=inTrees()?'punch':wantsFlop()?'flop':'';tuneText();if(cut)Object.assign(cam,goal());hud();tellClub();hail()}
 /* would the suggested shot hit a tree before it gets going? Then the Shot Tuning button mentions the punch */
-function inTrees(){if(ci==PUT||lieNow()=='tee')return false;const B=launch(b,club(),Math.min(1,want()),kLie(),aim,0,0);for(let i=0;i<240&&!B.hits&&Math.hypot(B.x-b.x,B.z-b.z)<60;i++)if(/trunk|leaves/.test(stepBall(B,1/60,h,[0,0],null,h.trees)))return true;return false}
+function inTrees(){if(ci==PUT||lieNow()=='tee')return false;const B=launch(b,club(),Math.min(1,want()),kLie(),aim,0,0);for(let i=0;i<240&&!B.hits&&Math.hypot(B.x-b.x,B.z-b.z)<60;i++)if(/trunk|leaves|branch/.test(stepBall(B,1/60,h,[0,0],null,h.trees)))return true;return false}
 /* close to the green in sand, or with ground in the way that rises faster than the shot does? Then it mentions the flop */
 function wantsFlop(){if(ci==PUT||pl.D>45||lieNow()=='tee')return false;if(lieNow()=='sand')return true;const F=flight(Math.min(1,want()));return F.carry<pl.D*.4&&F.carry<12}
 const club=()=>CLUBS[ci],lieNow=()=>h.lie(b.x,b.z),kLie=()=>{let k=LIE[lieNow()](club());if(k<1)k+=(1-k)*.6*(me().trap||0);return k*(club().i<PUT?(me().dist||1)*(fire?1.1:1):1)},
@@ -746,8 +755,12 @@ const punchTo=()=>{const e=flight(1).end;return Math.hypot(e[0]-b.x,e[1]-b.z)};
 let WANT=0;function tellClub(){WANT=want();$('cn').textContent=club().n;$('cd').textContent=ci==PUT?`up to ${range()} m`:`${Math.round(mark.punch?punchTo():far(1))} m`+(kLie()<.95?' from here':'');tools(ph=='aim')}
 function hud(){if(!R)return;const q=R.c.holes[R.i];$('score').textContent=fmtPar(toPar());const D=b?Math.hypot(h.cup.x-b.x,h.cup.z-b.z):0,m=D<20?D.toFixed(1):Math.round(D);
  $('need').innerHTML=`<b>${R.i+1}. ${q.n}</b><br>Par ${q.par}, ${q.len} m`;$('info').innerHTML=`<span>Shot <b>${stroke+1}</b></span><span>${LN[h.lie(b.x,b.z)]}</span><span><b>${m} m</b> to pin</span>`;tools(ph=='aim')}
+/* TAP: this close to the hole, 4 feet, a button knocks the ball in for one shot. It goes straight there and can't miss */
+const TAP=1.22,canTap=()=>!!b&&Math.hypot(h.cup.x-b.x,h.cup.z-b.z)<=TAP&&/green|fringe/.test(lieNow());
+function tapIn(){if(ph!='aim'||seeing()||!canTap())return;setMark(0,0,'');ci=PUT;aim=Math.atan2(h.cup.x-b.x,h.cup.z-b.z);tellClub();hit(WANT,0,0);shot.dir=aim;shot.sure=1}
+function tapStep(B,dt){const dx=h.cup.x-B.x,dz=h.cup.z-B.z,d=Math.hypot(dx,dz),v=.7+d*.9;if(d<=HOLE*.8){B.off=0;return 'in'}B.vx=dx/d*v;B.vz=dz/d*v;B.x+=B.vx*dt;B.z+=B.vz*dt;B.y=h.y(B.x,B.z);return ''}
 /* the club picker and Shot Tuning. Putts are only rolled, so there is nothing to tune */
-function tools(on){on=on&&!seeing();$('clubs').hidden=!on;$('spin').hidden=!on||ci==PUT;if($('spin').hidden)$('shape').hidden=true}
+function tools(on){on=on&&!seeing();$('clubs').hidden=!on;$('tap').hidden=!on||!canTap();$('spin').hidden=!on||ci==PUT||!$('tap').hidden;if($('spin').hidden)$('shape').hidden=true}
 function step2(d){const okk=i=>mark.flop?FLOPS.includes(i):i>=0&&i<9&&(i>0||lieNow()=='tee');let i=ci+d;if(okk(i)){ci=i;snd('tick');tellClub()}}
 /* lets the shot go. a: how far the flick was off straight, c: how much it bent, both -1 to 1. late: what was wrong with the timing, if anything */
 function hit(p,a,c,late=''){if(ph!='aim'||seeing())return;const w=me(),put=ci==PUT,ea=a*(w.acc||1),dead=.09,over=Math.max(0,p-1)*2.2,offA=Math.sign(ea)*Math.max(0,Math.abs(ea)-dead),ok=!late&&!offA&&Math.abs(c)<.2&&p<=1.005,lie=lieNow(),[wide,wild]=stray(lie,club(),mark).map(v=>v*care()),slip=(Math.random()+Math.random()-1)*wide;
@@ -808,8 +821,8 @@ function playOn(dt){
  if(ph=='intro'&&t>3.5){ph='aim';setup()}
  if(ph=='aim'&&sw)backswing(dt);
  if(ph=='swing'){const top=Math.min(shot.s0,shot.put?-.25:-.35),back=shot.put||top<shot.s0?.05:0,dn=shot.put?.13:.15;if(t<back)swing=shot.s0+(top-shot.s0)*t/back;else swing=top*(1-clamp((t-back)/dn)**1.6);if(t>=back+dn){swing=0;strike()}}
- if(ph=='fly'){swing=shot.put?Math.min(1,t*6)*Math.max(.25,shot.p*.7):ease(clamp(t/.5))*(shot.mark.punch?.5:1);acc+=dt*(ball.rim?.45:shot.put?1.15:ball.roll?1.5:1.55);while(acc>1/120){acc-=1/120;const vx=ball.vx,e=stepBall(ball,1/120,h,ball.roll?[0,0]:wind,h.cup,h.trees),l=h.lie(ball.x,ball.z);if(l!='water'&&l!='out')dry={x:ball.x,z:ball.z};
-   if(e=='land'&&(ball.hits||0)<4)snd(l=='sand'?'sand':'land'),l=='sand'&&burst(ball.x,ball.y,ball.z,h.T.s,14);if(e=='trunk'){snd('trunk');say('OFF THE TRUNK!')}if(e=='leaves'){snd('tree');say('IN THE BRANCHES!');burst(ball.x,ball.y,ball.z,'#6a9c52',14)}if(e=='rim'||e=='brush')snd('lip');if(e=='pin'){snd('pin');say('OFF THE PIN!')}if(e=='lip'){snd('lip');say('LIPPED OUT!')}
+ if(ph=='fly'){swing=shot.put?Math.min(1,t*6)*Math.max(.25,shot.p*.7):ease(clamp(t/.5))*(shot.mark.punch?.5:1);acc+=dt*(ball.rim?.45:shot.put?1.15:ball.roll?1.5:1.55);while(acc>1/120){acc-=1/120;const vx=ball.vx,e=shot.sure?tapStep(ball,1/120):stepBall(ball,1/120,h,ball.roll?[0,0]:wind,h.cup,h.trees),l=h.lie(ball.x,ball.z);if(l!='water'&&l!='out')dry={x:ball.x,z:ball.z};
+   if(e=='land'&&(ball.hits||0)<4)snd(l=='sand'?'sand':'land'),l=='sand'&&burst(ball.x,ball.y,ball.z,h.T.s,14);if(e=='trunk'){snd('trunk');say('OFF THE TRUNK!')}if(e=='leaves'){snd('tree');say('THROUGH THE LEAVES!');burst(ball.x,ball.y,ball.z,'#6a9c52',10)}if(e=='branch'){snd('trunk');snd('tree');say('OFF A BRANCH!');burst(ball.x,ball.y,ball.z,'#6a9c52',14)}if(e=='rim'||e=='brush')snd('lip');if(e=='pin'){snd('pin');say('OFF THE PIN!')}if(e=='lip'){snd('lip');say('LIPPED OUT!')}
    if(e=='in'){drop();break}if(e=='water'||l=='out'){rest(e=='water'?'water':'out');break}if(e=='stop'){rest('stop');break}}
   if(ball&&ph=='fly'&&!shot.put&&(trail.length==0||Math.hypot(ball.x-trail[trail.length-1][0],ball.y-trail[trail.length-1][1],ball.z-trail[trail.length-1][2])>.5)){trail.push([ball.x,ball.y,ball.z]);if(trail.length>150)trail.shift()}}
  if(ph=='rest'&&t>after){if(turns())return endTurn();shot=null;setup();cam.a=aim}
@@ -958,7 +971,7 @@ function setMark(x,y,kind=kindOf(mark)){const d=Math.hypot(x,y),k=d<.14?0:1/Math
  for(const [id,on] of [['norm',!kind],['punch',mark.punch],['flop',mark.flop]]){$(id).className=on?'':'quiet';$(id).setAttribute('aria-pressed',on)}tuneText();if(ph=='aim'&&pl)tellClub()}
 function tuneText(){const a=Math.abs(mark.x)>.12?mark.x<0?'draw':'fade':'',c=Math.abs(mark.y)>.12?mark.y>0?'topspin':'backspin':'',m=[kindOf(mark),[a,c].filter(Boolean).join(' with ')].filter(Boolean).join(', '),up=v=>v&&v[0].toUpperCase()+v.slice(1);
  $('sn').textContent=up(m)||'Straight';$('st').textContent=up(m)||(hint?'Try a '+hint:'');$('spin').classList.toggle('on',!!(m||hint))}
-$('spin').onclick=()=>{$('shape').hidden=!$('shape').hidden;pw=swing=0;sw=null;tp=null};$('sok').onclick=()=>{$('shape').hidden=true};$('s0').onclick=()=>{setKind('');setMark(0,0)};
+$('tap').onclick=()=>{wake();tapIn()};$('spin').onclick=()=>{$('shape').hidden=!$('shape').hidden;pw=swing=0;sw=null;tp=null};$('sok').onclick=()=>{$('shape').hidden=true};$('s0').onclick=()=>{setKind('');setMark(0,0)};
 /* a flop needs one of the short clubs, so it picks the shortest that gets there, and going back gives you the club you had */
 let clubWas=0;function setKind(k){if(ph!='aim')return;if(k=='flop'&&!mark.flop){clubWas=ci;const m={...mark,punch:false,flop:true},far=i=>{ci=i;return run(CLUBS[i],kLie(),'green',m).total};ci=FLOPS.find(i=>far(i)>=pl.D)??FLOPS[2]}else if(k!='flop'&&mark.flop)ci=clubWas;setMark(mark.x,mark.y,k)}
 for(const [id,k] of [['norm',''],['punch','punch'],['flop','flop']])$(id).onclick=()=>setKind(k);
