@@ -978,9 +978,9 @@ function idle(){const c=course(COURSES[0].id);h=bake(buildHole(c.holes[3],c.t,c.
 /* ---------- playing with friends ---------- */
 /* Either everyone plays the hole at the same time on their own phone and sees the others' balls, or they take turns and watch each other. One phone is the host: it holds the room (who is in, the course,
    the hole and every score) and sends it to the others whenever it changes. The others only talk to the host.
-   The phones talk straight to each other over WebRTC. The broker is PeerJS's free public server, which only introduces them. If two phones can't reach each other, the turn servers pass it on.
+   The phones talk straight to each other over WebRTC. The broker is PeerJS's free public server, which only introduces them. Some networks block that. A TURN server in ice would pass it on, but there isn't one yet.
    VER: two phones only play together if this matches. It changes by itself with anything that shapes a course. Raise the number when the messages change */
-const VER='2-'+Math.floor(rng([randomCourse,buildHole,bends,bake,JSON.stringify([THEMES,COURSES.map(c=>c.id+c.t+c.h),WIND,BEND,SWAY,CLIMB,DRIVE])].join())()*1e9),SEATS=4,NET={broker:'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.5',name:'super-awesome-golf-',ice:[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]},
+const VER='2-'+Math.floor(rng([randomCourse,buildHole,bends,bake,JSON.stringify([THEMES,COURSES.map(c=>c.id+c.t+c.h),WIND,BEND,SWAY,CLIMB,DRIVE])].join())()*1e9),SEATS=4,NET={broker:'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.5',name:'super-awesome-golf-',ice:[{urls:'stun:stun.l.google.com:19302'}]},
  TINT=['#ff6b4a','#ffd84d','#7fd3e6','#f29ac0'],HOLES=[3,9,18],esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),
  rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),v=>(v%36).toString(36)).join(''),
  nameOk=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,12),whole=(v,a,b)=>clamp(Math.round(+v)||0,a,b);
@@ -988,7 +988,7 @@ const VER='2-'+Math.floor(rng([randomCourse,buildHole,bends,bake,JSON.stringify(
 const fixWho=w=>w&&typeof w=='object'?fixGolfer(w):whole(w,0,WHO.length-1),myWho=()=>fixWho(picked()),same=(a,b)=>JSON.stringify(a)==JSON.stringify(b);
 /* kept on the phone: who I am to a host, my name, and the last game, so it can be joined again */
 const FKEY=KEY+'-friends';let FR={id:rand(),name:'',last:null};try{FR={...FR,...JSON.parse(localStorage.getItem(FKEY)||'{}')}}catch(e){}
-const keepFR=()=>{try{localStorage.setItem(FKEY,JSON.stringify(FR))}catch(e){}},lastGame=()=>FR.last&&Date.now()-FR.last.t<12*36e5?FR.last:null;
+const keepFR=()=>{try{localStorage.setItem(FKEY,JSON.stringify(FR))}catch(e){}},/* a game from an older version can't be picked up */lastGame=()=>{const l=FR.last;return l&&Date.now()-l.t<12*36e5&&(!l.host||l.room&&l.room.v==VER)?l:null};
 /* MP: the game with friends. room is what everyone sees. A player in it: k seat, who golfer, on connected, s scores, n shots so far on this hole, b where the ball lies */
 let MP=null,feedT=0;
 const MADEIT={'-4':'a condor','-3':'an albatross','-2':'an eagle','-1':'a birdie',0:'par',1:'a bogey',2:'a double bogey'},now=()=>performance.now()/1e3;
@@ -996,26 +996,30 @@ const seat=k=>MP.room&&MP.room.p.find(p=>p.k==k),mine=()=>seat(MP.k),tint=k=>k==
  names=a=>a.map(p=>p.name).join(', ').replace(/, ([^,]*)$/,' and $1'),busy=()=>MP.room.p.filter(p=>p.on&&!inYet(p)),overall=()=>MP.room.i>=MP.room.n-1;
 /* the connection to the broker. hear gets 'READY', 'SHUT', or what the broker passed on and who sent it */
 function broker(id,token,hear){let done=false;const ws=new WebSocket(`${NET.broker}&id=${id}&token=${token}`),beat=setInterval(()=>o.send('HEARTBEAT'),5000),shut=()=>{if(done)return;done=true;clearInterval(beat);hear('SHUT')};
- const o={send(type,dst,payload){if(ws.readyState==1)ws.send(JSON.stringify({type,dst,payload}))},close(){done=true;clearInterval(beat);ws.close()}};
+ const held=[],o={send(type,dst,payload){const m=JSON.stringify({type,dst,payload});if(ws.readyState==1)ws.send(m);else if(!ws.readyState&&dst)held.push(m)},close(){done=true;clearInterval(beat);ws.close()}};
  /* it says nothing when a phone it still remembers comes back, so silence for a moment is a yes too */
- let ready=0;const yes=()=>{if(!ready&&!done){ready=1;hear('READY')}};ws.onopen=()=>setTimeout(yes,1500);ws.onclose=ws.onerror=shut;
+ let ready=0;const yes=()=>{if(!ready&&!done){ready=1;hear('READY')}};ws.onopen=()=>{for(const m of held.splice(0))ws.send(m);setTimeout(yes,1500)};ws.onclose=ws.onerror=shut;
  ws.onmessage=e=>{if(done)return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.type=='OPEN')yes();else if(m.type=='ID-TAKEN'||m.type=='ERROR'){done=true;clearInterval(beat);ws.close();hear(m.type)}else hear(m.type,m.src,m.payload)};return o}
 /* one line between two phones. post goes through the broker until the line is open. The broker hangs up on messages that don't have all the fields PeerJS sends, so they are all here */
-function line(post,open,hear,gone){let id='dc_'+rand();const send=(t,q)=>post(t,{...q,type:'data',connectionId:id});const pc=new RTCPeerConnection({iceServers:NET.ice}),wait=[];let dc=null,over=false;
- const L={seen:Date.now(),up:false,say(m){if(L.up)try{dc.send(JSON.stringify(m))}catch(e){}},end(){if(over)return;over=true;L.up=false;pc.close();gone(L)},
+function line(post,open,hear,gone){let id='dc_'+rand();const send=(t,q)=>post(t,{...q,type:'data',connectionId:id});const pc=new RTCPeerConnection({iceServers:NET.ice}),wait=[];let dc=null,over=false;const kinds=[new Set(),new Set()],note=(i,c)=>{const k=/ typ (\w+)/.exec(c&&c.candidate||'');if(k)kinds[i].add(k[1])};
+ /* why: what each phone offered as ways to reach it, for telling why a connection failed. No answer yet means the host's phone never replied */
+ const L={why:()=>pc.remoteDescription?kinds.map(k=>[...k].join('+')||'none').join(' / '):'',seen:Date.now(),up:false,say(m){if(L.up)try{dc.send(JSON.stringify(m))}catch(e){}},end(){if(over)return;over=true;L.up=false;pc.close();gone(L)},
   use(d){dc=d;d.onopen=()=>{L.up=true;L.seen=Date.now();open(L)};d.onclose=()=>L.end();d.onmessage=e=>{L.seen=Date.now();if(over||e.data.length>2e4)return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m&&m.t)hear(L,m)}},
   async call(){L.use(pc.createDataChannel('golf'));await pc.setLocalDescription(await pc.createOffer());send('OFFER',{sdp:pc.localDescription,label:id,reliable:true,serialization:'json'})},
-  async got(type,p){try{if(type=='CANDIDATE'){if(pc.remoteDescription)await pc.addIceCandidate(p.candidate);else wait.push(p.candidate);return}if(type=='OFFER')id=String(p.connectionId);await pc.setRemoteDescription(p.sdp);for(const c of wait.splice(0))await pc.addIceCandidate(c);if(type=='OFFER'){await pc.setLocalDescription(await pc.createAnswer());send('ANSWER',{sdp:pc.localDescription})}}catch(e){L.end()}}};
- pc.ondatachannel=e=>L.use(e.channel);pc.onicecandidate=e=>{if(e.candidate&&!L.up)send('CANDIDATE',{candidate:e.candidate})};pc.onconnectionstatechange=()=>{if(pc.connectionState=='failed')L.end()};return L}
+  async got(type,p){try{if(type=='CANDIDATE'){note(1,p.candidate);if(pc.remoteDescription)await pc.addIceCandidate(p.candidate);else wait.push(p.candidate);return}if(type=='OFFER')id=String(p.connectionId);await pc.setRemoteDescription(p.sdp);for(const c of wait.splice(0))await pc.addIceCandidate(c);if(type=='OFFER'){await pc.setLocalDescription(await pc.createAnswer());send('ANSWER',{sdp:pc.localDescription})}}catch(e){L.end()}}};
+ pc.ondatachannel=e=>L.use(e.channel);pc.onicecandidate=e=>{note(0,e.candidate);if(e.candidate&&!L.up)send('CANDIDATE',{candidate:e.candidate})};pc.onconnectionstatechange=()=>{if(pc.connectionState=='failed')L.end()};return L}
 /* ---- the host's side ---- */
 const newSeat=(k,name,who)=>({k,name:nameOk(name)||'Player '+(k+1),who:fixWho(who),on:true,s:[],n:0,b:null});
 function hostGame(old){FR.last=null;MP={host:true,code:old?old.code:newCode().slice(0,4),token:old?old.token:rand(),lines:new Map(),ids:old?old.ids:{0:FR.id},k:0,m:{},ready:false,
   room:old?old.room:{v:VER,stage:'lobby',mode:'all',turn:null,tn:0,g:0,c:COURSES[0].id,cond:{...save.cond},n:9,i:0,p:[newSeat(0,FR.name,myWho())]}};
- for(const p of MP.room.p)p.on=p.k==0;awake();showRoom();listen();tell()}
-function listen(){const M=MP;let br;try{br=broker(NET.name+M.code,M.token,(type,src,p)=>{if(MP!=M||M.br!=br)return;
+ for(const p of MP.room.p)p.on=p.k==0;takeOver();awake();showRoom();listen();tell()}
+/* signs in to the broker, or signs in again. A phone that has been in another app can lose its place there without being told, and then nobody can find the game,
+   so this is also done when the host comes back to the game, and every so often while there is somebody to wait for */
+function listen(){const M=MP,was=M.br;let br;M.fresh=Date.now();if(was)setTimeout(()=>was.close(),1500);try{br=broker(NET.name+M.code,M.token,(type,src,p)=>{if(MP!=M||M.br!=br)return;
   if(type=='READY'){M.ready=true;return showIf()}
+  if(type=='ID-TAKEOVER')return letGo();
   if(type=='SHUT'||type=='ERROR'||type=='ID-TAKEN'){M.br=null;M.ready=false;M.again=Date.now()+3000;if(type=='ID-TAKEN'&&M.room.stage=='lobby'&&M.room.p.length==1){M.code=newCode().slice(0,4);M.again=0;tell()}return showIf()}
-  if(type=='OFFER'){if(M.lines.size>=12&&!M.lines.has(src))return;const o=M.lines.get(src);if(o)o.end();const L=line((t,q)=>br.send(t,src,q),()=>{},hostHears,L=>{if(M.lines.get(src)==L)M.lines.delete(src);if(MP==M&&L.k!=null&&!L.old){const p=seat(L.k);if(p){p.on=false;if(M.room.stage=='lobby'){unseat(L.k)}tell()}}});M.lines.set(src,L);L.got(type,p)}
+  if(type=='OFFER'){if(M.lines.size>=12&&!M.lines.has(src))return;const o=M.lines.get(src);if(o)o.end();const L=line((t,q)=>M.br&&M.br.send(t,src,q),()=>{},hostHears,L=>{if(M.lines.get(src)==L)M.lines.delete(src);if(MP==M&&L.k!=null&&!L.old){const p=seat(L.k);if(p){p.on=false;if(M.room.stage=='lobby'){unseat(L.k)}tell()}}});M.lines.set(src,L);L.got(type,p)}
   else if(type=='CANDIDATE'){const L=M.lines.get(src);if(L)L.got(type,p)}})}catch(e){M.again=Date.now()+5000}M.br=br}
 const unseat=k=>{MP.room.p=MP.room.p.filter(p=>p.k!=k);delete MP.ids[k]};
 function hostHears(L,m){const r=MP&&MP.host&&MP.room;if(!r)return;
@@ -1024,31 +1028,33 @@ function hostHears(L,m){const r=MP&&MP.host&&MP.room;if(!r)return;
   if(k==0)return L.say({t:'no',why:'You are hosting this game on another screen.'});
   if(k==null){if(r.stage!='lobby')return L.say({t:'no',why:'That game has already started.'});if(r.p.length>=SEATS)return L.say({t:'no',why:'That game already has four players.'});
    k=[1,2,3].find(k=>!seat(k));MP.ids[k]=id;r.p.push(newSeat(k,m.name,m.who));r.p.sort((a,b)=>a.k-b.k)}
-  k=+k;for(const o of [...MP.lines.values()])if(o!=L&&o.k==k){o.old=1;o.end()}
+  k=+k;for(const o of [...MP.lines.values()])if(o!=L&&o.k==k){o.old=1;o.say({t:'moved'});setTimeout(()=>o.end(),300)}
   L.k=k;const p=seat(k);p.on=true;p.name=nameOk(m.name)||p.name;p.who=fixWho(m.who);if(m.at)takeShot(p,m.at);return tell()}
  const p=L.k!=null&&seat(L.k);if(!p)return;
  if(m.t=='me'){takeShot(p,m);tell()}else if(m.t=='see'){if(p.k!=r.turn)return;for(const o of MP.lines.values())if(o!=L)o.say(m);filmed(m)}else if(m.t=='who'){p.who=fixWho(m.who);tell()}else if(m.t=='pos'){m={t:'pos',k:p.k,p:m.p};for(const o of MP.lines.values())if(o!=L)o.say(m);heard(m)}
- else if(m.t=='bye'){L.old=1;if(r.stage=='lobby')unseat(L.k);else p.on=false;tell()}}
+ else if(m.t=='again')sendRoom(L);else if(m.t=='bye'){L.old=1;if(r.stage=='lobby')unseat(L.k);else p.on=false;tell()}}
 /* a score only counts for the hole being played, and once it is in, it stays */
 function merge(p,m){const r=MP.room;if(r.stage!='play'||m.g!=r.g||m.i!=r.i||inYet(p))return;p.n=whole(m.n,0,30);p.b=spot(m.b,2);if(m.s!=null)p.s.push(whole(m.s,1,30))}
 const spot=(a,n)=>Array.isArray(a)&&a.length==n&&a.every(v=>Number.isFinite(v)&&Math.abs(v)<3000)?a.slice():null;
 /* sends the room to everyone, and keeps a copy in case this phone reloads */
-function tell(){settle(MP.room);FR.last={code:MP.code,host:true,token:MP.token,ids:MP.ids,room:MP.room,t:Date.now()};keepFR();for(const L of MP.lines.values())if(L.k!=null)L.say({t:'room',k:L.k,room:MP.room});news(JSON.parse(JSON.stringify(MP.room)))}
+function tell(){settle(MP.room);MP.rev=(MP.rev||0)+1;FR.last={code:MP.code,host:true,token:MP.token,ids:MP.ids,room:MP.room,t:Date.now()};keepFR();for(const L of MP.lines.values())if(L.k!=null)sendRoom(L);news(JSON.parse(JSON.stringify(MP.room)))}
+const sendRoom=L=>L.say({t:'room',k:L.k,rev:MP.rev,room:MP.room});
 function startMates(){const r=MP.room;r.p=r.p.filter(p=>p.on);for(const p of r.p)Object.assign(p,{s:[],n:0,b:null});r.stage='play';r.turn=r.mode=='turns'?-1:null;r.g=Date.now();r.i=0;r.cond={...r.cond,seed:newCode()};tell()}
 /* on to the next hole, or back to the lobby after the last. Anyone who hasn't finished is given the shot limit */
 function nextMates(){const r=MP.room;if(overall()){r.stage='lobby';for(const p of r.p.filter(p=>!p.on))unseat(p.k);for(const p of r.p)Object.assign(p,{s:[],n:0,b:null});return tell()}fillIn(r);r.i++;if(r.mode=='turns')r.turn=-1;for(const p of r.p){p.n=0;p.b=null}tell()}
 const fillIn=r=>{const top=course(r.c).holes[r.i].par+6;for(const p of r.p)if(p.s.length<=r.i)p.s.push(top)};
 /* ---- everyone else's side ---- */
-function joinGame(code){MP={host:false,code,k:-1,room:null,m:{},tries:0};awake();dial();showRoom()}
+function joinGame(code){MP={host:false,code,k:-1,room:null,m:{},tries:0,from:Date.now(),fault:''};takeOver();awake();dial();showRoom()}
 function dial(){const M=MP;M.since=Date.now();M.tries++;let L=null,br=null;const mineStill=()=>MP==M&&M.br==br;
- const lost=()=>{if(!mineStill())return;br.close();M.br=null;M.line=null;M.up=false;M.again=Date.now()+(M.tries>3?6000:2000);if(!M.room&&M.tries>=2)return leave('Couldn\u2019t connect to the host. Being on the same Wi-Fi usually fixes it.');showIf();strip()};M.lost=lost;
+ const lost=()=>{if(!mineStill())return;br.close();M.br=null;M.line=null;M.up=false;M.again=Date.now()+(M.tries>3?6000:2000);if(!M.room&&Date.now()-M.from>12e4)return leave(M.fault||'Couldn\u2019t reach the connection service. Check that this phone is online.');showIf();strip()};M.lost=lost;
  try{br=broker(rand(),rand(),(type,src,p)=>{if(!mineStill()||M.up)return;
-  if(type=='READY'&&!L){L=M.line=line((t,q)=>br.send(t,NET.name+M.code,q),L=>{M.up=true;M.tries=0;br.close();L.say({t:'hi',v:VER,id:FR.id,name:FR.name,who:M.who=myWho(),at:R&&R.sent||myState()})},guestHears,()=>{if(M.line==L)lost()});L.call().catch(()=>L.end())}
+  if(type=='READY'&&!L){L=M.line=line((t,q)=>br.send(t,NET.name+M.code,q),L=>{M.up=true;M.tries=0;br.close();L.say({t:'hi',v:VER,id:FR.id,name:FR.name,who:M.who=myWho(),at:R&&R.sent||myState()})},guestHears,()=>{if(M.line!=L)return;if(!M.up&&L.why())M.fault=`Found the game, but the two phones can\u2019t reach each other. Put both on the same Wi-Fi. (${L.why()})`;lost()});L.call().catch(()=>L.end())}
   else if(type=='ANSWER'||type=='CANDIDATE')L&&L.got(type,p);
-  else if(type=='EXPIRE'){if(!M.room)leave(`There is no game with the code ${M.code} right now.`);else L?L.end():lost()}
+  else if(type=='EXPIRE'){if(!(L&&L.why()))M.fault=`Can\u2019t find game ${M.code}. Check the code, and ask the host to have the game open on their screen.`;L?L.end():lost()}
   else if(type=='SHUT'||type=='ERROR'||type=='ID-TAKEN')L?L.end():lost()})}catch(e){M.again=Date.now()+5000}M.br=br}
-function guestHears(L,m){if(!MP||MP.line!=L)return;if(m.t=='no')return leave(String(m.why).slice(0,120));if(m.t=='end')return leave('The host ended the game.');
- if(m.t=='pos')return heard(m);if(m.t=='see')return filmed(m);if(m.t!='room')return;const r=tidyRoom(m.room);if(!r||!r.p.some(p=>p.k==m.k))return;MP.k=m.k;FR.last={code:MP.code,host:false,t:Date.now()};keepFR();news(r)}
+function guestHears(L,m){if(!MP||MP.line!=L)return;if(m.t=='no')return leave(String(m.why).slice(0,120));if(m.t=='end')return leave('The host ended the game.');if(m.t=='moved')return letGo();
+ if(m.t=='ping'){if(m.rev!=null&&m.rev!==MP.rev)L.say({t:'again'});return}
+ if(m.t=='pos')return heard(m);if(m.t=='see')return filmed(m);if(m.t!='room')return;const r=tidyRoom(m.room);if(!r||!r.p.some(p=>p.k==m.k))return;MP.k=m.k;MP.rev=m.rev;FR.last={code:MP.code,host:false,t:Date.now()};keepFR();news(r)}
 /* never trust what comes down the line */
 function tidyRoom(r){if(!r||!COURSES.some(c=>c.id==r.c)&&!/^r-[A-Z0-9]{6}$/.test(r.c)||!HOLES.includes(r.n)||!Array.isArray(r.p))return null;const i=whole(r.i,0,r.n-1);
  return {mode:r.mode=='turns'?'turns':'all',turn:r.p.some(p=>p&&p.k===r.turn)&&r.turn in TINT?r.turn:null,tn:whole(r.tn,0,1e9),stage:r.stage=='play'?'play':'lobby',g:+r.g||0,c:r.c,cond:fixCond(r.cond),n:r.n,i,p:r.p.slice(0,SEATS).filter(p=>p&&p.k in TINT).map(p=>({...newSeat(+p.k,p.name,p.who),on:!!p.on,s:(Array.isArray(p.s)?p.s:[]).slice(0,i+1).map(v=>whole(v,1,30)),n:whole(p.n,0,30),b:spot(p.b,2)}))}}
@@ -1071,10 +1077,19 @@ function allIn(n){R.s.push(n);tp=sw=shot=ball=null;ph='holed';t=9;stroke=0;b={x:
 function offCourse(){R=null;ph='idle';words=null;shot=null;sink=null;$('board').hidden=true;tools(false);document.body.classList.remove('play');idle()}
 function leave(why=''){const M=MP;if(!M)return;MP=null;if(M.host){for(const L of M.lines.values()){L.say({t:'end'});L.old=1}setTimeout(()=>{for(const L of [...M.lines.values()])L.end()},400)}else if(M.line){const L=M.line;L.say({t:'bye'});setTimeout(()=>L.end(),400)}
  if(M.br)M.br.close();if(M.lock)M.lock.release().catch(()=>{});FR.last=null;keepFR();$('feed').hidden=$('mates').hidden=$('turn').hidden=true;if(R&&R.mp)offCourse();why?showFriends(why):goHome()}
+/* the game can be open twice on one phone, such as in a tab and from the home screen. Both would answer to the same code, and a friend could end up with the one nobody is looking at.
+   So the copy that was opened last takes over, and the other lets go without ending the game */
+const ME=rand(),radio=window.BroadcastChannel?new BroadcastChannel('super-awesome-golf'):null;
+function letGo(){const M=MP;if(!M)return;MP=null;if(M.host)for(const L of [...M.lines.values()]){L.old=1;L.end()}else if(M.line)M.line.end();if(M.br)M.br.close();if(M.lock)M.lock.release().catch(()=>{});$('feed').hidden=$('mates').hidden=$('turn').hidden=true;if(R&&R.mp)offCourse();showFriends('You have opened this game in another window, so it has stopped here.')}
+if(radio)radio.onmessage=e=>{if(MP&&e.data&&e.data.by!=ME)letGo()};
+const takeOver=()=>{if(radio)radio.postMessage({by:ME})};
 /* keeps the screen on, because a phone that goes to sleep drops out */
 async function awake(){const M=MP;try{const l=await navigator.wakeLock.request('screen');if(MP==M)M.lock=l;else l.release()}catch(e){}}
-let lastTick=0;function tick(){if(!MP)return;const n=Date.now(),L=MP.host?[...MP.lines.values()]:MP.line?[MP.line]:[];if(n-lastTick>4000)for(const l of L)l.seen=n;lastTick=n;
- for(const l of L){if(n-l.seen>(l.up?10000:20000))l.end();else l.say({t:'ping'})}if(!MP)return;
+let lastTick=0;function tick(){if(!MP)return;const n=Date.now(),slept=n-lastTick>4000,L=MP.host?[...MP.lines.values()]:MP.line?[MP.line]:[];if(slept)for(const l of L)l.seen=n;lastTick=n;
+ for(const l of L){if(n-l.seen>(l.up?10000:20000))l.end();else l.say(MP.host?{t:'ping',rev:l.k!=null?MP.rev:null}:{t:'ping'})}if(!MP)return;
+ /* a finished shot that the host hasn't answered is sent again */
+ if(!MP.host&&MP.up&&turns()&&R.sent&&R.tn==MP.room.tn)MP.line.say({t:'me',...R.sent});
+ if(MP.host&&MP.br&&L.every(l=>l.up)&&n-MP.fresh>(slept?1000:4e4)&&(MP.room.stage=='lobby'?MP.room.p.length<SEATS:MP.room.p.some(p=>!p.on)))return listen();
  if(!MP.br&&(MP.host||!MP.up)&&n>(MP.again||0))MP.host?listen():dial();else if(!MP.host&&!MP.up&&!MP.line&&n-MP.since>12000)MP.lost()}
 setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MP){awake();MP.again=0;tick()}});
 /* the others' balls. They glide after the last place we heard */
@@ -1141,7 +1156,7 @@ $('jc').onkeydown=e=>{if(e.key=='Enter')$('joinb').onclick()};$('again2').onclic
 function showRoom(){const r=MP.room,play=r&&r.stage=='play',fresh=$('room').hidden||$('menu').hidden,top=$('menu').scrollTop;if(fresh)show('room','');else $('menu').scrollTop=top;$('title').textContent=play?'Game with friends':MP.host?'Your game':'Joining a game';
  if(r&&MP.k>=0&&mine()&&!play&&!same(MP.host?mine().who:MP.who,myWho())){MP.who=myWho();if(MP.host){mine().who=MP.who;return tell()}if(MP.line)MP.line.say({t:'who',who:MP.who})}
  $('rcode').textContent=MP.code;$('rshare').hidden=play||!r;const boss=r&&r.p.find(p=>p.k==0);
- $('rs').textContent=!r?'Finding the game\u2026':MP.host&&!MP.ready&&!play?'Getting the code ready\u2026':!MP.host&&!MP.up?'Reconnecting\u2026':play?`Hole ${r.i+1} of ${r.n}`:MP.host?r.p.length<2?'Send the code to up to three friends. Leave the game open while they join.':'Start when everyone is in.':`Waiting for ${boss?boss.name:'the host'} to start.`;
+ $('rs').textContent=!r?MP.fault?MP.fault+' Still trying\u2026':'Finding the game\u2026':MP.host&&!MP.ready&&!play?'Getting the code ready\u2026':!MP.host&&!MP.up?'Reconnecting\u2026':play?`Hole ${r.i+1} of ${r.n}`:MP.host?r.p.length<2?'Send the code to up to three friends. Then come back here and keep the game open while they join.':'Start when everyone is in.':`Waiting for ${boss?boss.name:'the host'} to start.`;
  $('rp').innerHTML=r?r.p.map(p=>`<div><i style="background:${tint(p.k)}"></i><span><b>${esc(p.name)}</b><small>${esc(nameOf(person(p.who)))}</small></span><small>${!p.on?'Offline':play?fmtPar(playersPar(p)):p.k==0?'Host':'Ready'}</small></div>`).join('')+(play?'':'<div class="none">Free place</div>'.repeat(SEATS-r.p.length)):'';
  const f=document.activeElement&&document.activeElement.dataset.o,c=r&&course(r.c),pick=(o,v,n,on)=>`<button data-o="${o}:${v}" class="${on?'':'quiet'}" aria-pressed="${!!on}">${esc(n)}</button>`;
  $('ro').innerHTML=!r?'':MP.host&&!play?`<b>Way to play</b><div class="two">${pick('mode','all','All at once',r.mode!='turns')+pick('mode','turns','Take turns',r.mode=='turns')}</div><small>${r.mode=='turns'?'One shot at a time, furthest from the hole first. Everyone watches.':'Everyone plays the hole together. No waiting.'}</small><b>Course</b><div class="two">${COURSES.map(q=>pick('c',q.id,q.n,q.id==r.c)).join('')+pick('c','new',c.code?c.n:'Random course',c.code)}</div><b>Fairways and greens</b><div class="three">${Object.keys(FD).map(k=>pick('ground',k,k[0].toUpperCase()+k.slice(1),k==r.cond.ground)).join('')}</div><b>Wind</b><div class="three">${Object.keys(WIND).map(k=>pick('wind',k,WIND[k].n,k==r.cond.wind)).join('')}</div><button class="quiet" data-o="mix:1">Random conditions</button><b>Length</b><div class="three">${HOLES.map(n=>pick('n',n,n+' holes',n==r.n)).join('')}</div>`:`<p>${r.mode=='turns'?'Taking turns':'All at once'}. ${esc(c.n)}, ${r.n} holes, ${r.cond.ground} ground, ${WINDY[r.cond.wind]}</p>`;
@@ -1161,8 +1176,10 @@ function matesCard(){const r=MP.room;if(!r||r.i!=R.i)return;const wait=busy().fi
  $('nx').hidden=!MP.host||!all;if(done)$('nx').textContent='Back to the lobby';$('nw').hidden=!MP.host||all;$('nw').textContent=Date.now()-skip<5000?'Tap again. They get the shot limit':`Go on without ${names(wait)}`}
 let skip=0;$('nw').onclick=()=>{if(Date.now()-skip>5000){skip=Date.now();matesCard();return}skip=0;const r=MP.room;if(overall()){fillIn(r);tell()}else nextMates()};
 /* a link that somebody shared */
-function invited(){const m=/^#join=([a-z0-9]{4})$/i.exec(location.hash);if(!m||MP)return false;location.hash='';showFriends('Type your name, then tap Join.');$('jc').value=tidy(m[1]);return true}
+function invited(){const m=/^#join=([a-z0-9]{4})$/i.exec(location.hash);if(!m||MP&&(MP.host||MP.room))return false;if(MP)leave();location.hash='';showFriends('Type your name, then tap Join.');$('jc').value=tidy(m[1]);return true}
 addEventListener('hashchange',invited);
+/* a fault in the middle of a game shows on the screen, so that it can be reported */
+addEventListener('error',e=>{if(MP&&e.message){$('feed').textContent='Something went wrong: '+String(e.message).slice(0,120);$('feed').hidden=false;feedT=12;$('rs').textContent=$('feed').textContent}});
 /* ---------- running ---------- */
 let dpr=1,last=0,slow=[],q2=1;function size(){const s=$('stage');W=s.clientWidth;H=s.clientHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);lnd.width=W*dpr*q2;lnd.height=H*dpr*q2}
 new ResizeObserver(size).observe($('stage'));
