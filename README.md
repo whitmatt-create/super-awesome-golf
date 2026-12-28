@@ -1,6 +1,6 @@
 # Super Awesome Golf
 
-An arcade golf game for phones, in the same style as Super Awesome Cricket. It is one HTML page with no build step or game library.
+An arcade golf game for phones, computers and TVs, in the same style as Super Awesome Cricket. It is one HTML page with no build step or game library.
 
 - **Aim:** drag left or right.
 - **Hit:** pull down to start the backswing, then flick up as soon as the club gets to the top. How far you pull sets the power. Flick early and you only get the power the club had reached. Wait at the top and the power drains fast. The flag on the power bar marks the power needed on flat ground with no wind.
@@ -8,6 +8,26 @@ An arcade golf game for phones, in the same style as Super Awesome Cricket. It i
 - **Curve:** swipe left or right while the ball is in the air.
 - **On Fire:** three perfect shots in a row make the next one go 10% further.
 - **Putting:** no timing. Pull down for power and flick up. Dots on the green run downhill, and red ones are steep. Within 4 feet (`TAP`) a button knocks the ball in for one shot.
+
+## Computers, TVs and controllers
+
+On a window wider than it is tall, and at least 480 pixels high, the game fills the whole window (`WIDE`) and the header is one line. The camera shows the same height as on a phone and more to each side. `UI` makes the panels, words and small things like a distant ball bigger on tall windows. It is `--ui` in the style sheet, and `panelled` draws with it on the canvas. Phones and upright tablets keep the original layout. The same rule is in the style sheet and in `wideQ`, so change both together. `PIX` limits how many pixels are drawn, so 4K screens stay smooth.
+
+A controller such as a DualShock works through the browser's Gamepad API (`padTick`), and the numbers are in `PAD`:
+
+- **Left stick** aims, and the **d-pad** left and right makes small changes.
+- **Right stick** swings: pull down, then push up when the club gets to the top. Letting go cancels. The stick is short, so a pull within `PAD.near` of the flag on the power bar counts as on it.
+- **Cross** held and let go also swings, like the space bar. It taps in when that is on offer, and skips waits.
+- **Either stick** left or right bends the ball in the air.
+- **L1 and R1**, or the d-pad down and up, change club. **Square** is Shot Tuning, **Triangle** the map, **Circle** goes back and **Options** opens the menu.
+
+In menus the left stick or d-pad moves, Cross presses, Circle goes back and the right stick scrolls. The menu code comes from Super Awesome Cricket. If a controller shows up twice, as it can with Steam running, only one copy is used (`pads`). Unplugging it pauses the game. Names and codes still need a keyboard. Browsers only show a controller to the page after one of its buttons is pressed, and only allow full screen and sound after a click, tap or key press. A browser that doesn't recognise the controller (`mapping` isn't `standard`) only gets the left stick, and its buttons may be in the wrong places. Chrome and Edge know the DualShock.
+
+On a keyboard, left and right aim, up and down change club, and space is held and let go to hit.
+
+## Smooth movement
+
+The ball is worked out in steps of 1/120 s, and `ball0` draws it in between steps so that it moves evenly at any frame rate. Draw or film the ball from `ball0`, never from `ball`. The camera follows on a spring (`moveCam`), and `cut` jumps it somewhere without a glide.
 
 ## Courses
 
