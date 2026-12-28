@@ -49,23 +49,31 @@ Each round has its own conditions, also plain data: `{ground, wind, seed}`. `FIR
 
 ## Golfers
 
-The six ready-made golfers and their strengths are in `WHO`. Players can also create their own. A created golfer is plain data: a name, a number for each part of the look (`PARTS`) and 1 to 5 points for each skill (`SKILLS`, 15 points to spend, where 3 is average). `fixGolfer` makes any such data safe to use, `person` turns it into a golfer the game can play, and they are saved in `save.mine`. All golfers are drawn by `FIG`, which comes from Super Awesome Cricket with the bat swapped for clubs. The scenery is drawn by `LAND`. Both need WebGL2.
+The twelve ready-made golfers and their strengths are in `WHO`: six women with the same six strengths as the first six. `fem` gives a golfer a woman's build and face, and `skirt` and `shorts` change what they wear. A golfer's place in `WHO` is saved and sent to friends, so only add to the end. Players can also create their own. A created golfer is plain data: a name, a number for each part of the look (`PARTS`) and 1 to 5 points for each skill (`SKILLS`, 15 points to spend, where 3 is average). `fixGolfer` makes any such data safe to use, `person` turns it into a golfer the game can play, and they are saved in `save.mine`. All golfers are drawn by `FIG`, which comes from Super Awesome Cricket with the bat swapped for clubs. The scenery is drawn by `LAND`. Both need WebGL2.
+
+## Game modes
+
+`GAMES` lists them: stroke play, Stableford, skins and tournaments of one or four rounds. The game being played is plain data, `{f, rounds, ai}`, and `fixGame` makes any such data safe to use. `everyone` gathers the players, `table` works out who is winning and `verdict` puts the result into words. They are the same alone and with friends.
+
+The computer's golfers don't really play. `aiScore` gives each one a score for each hole from the game's seed, so friends' phones all agree without sending anything. `LEVEL` is how good they are on each setting. On your own, up to three of them have a ball on the hole (`planGhosts`), which takes as many shots as their score.
+
+Tournaments have a field of 24 (`FIELD`), a leaderboard and a gallery. `gallery` plants the spectators and the leaderboard sign on a hole, with its own random numbers, so the course doesn't change. The spectators are pictures drawn by `FIG` (`cast`), and the graphics card picks which one to show, so a few hundred cost very little. `ROAR` is how they react, `makeWay` moves them out of a shot's way, and `hitFan` is what happens when a ball meets one.
 
 ## Playing with friends
 
 Up to four people play, each on their own phone. One hosts and gets a four-character code, and the others join with it or with a link ending in `#join=CODE`. Everyone either plays the hole at the same time and sees the others' balls, or takes turns, furthest from the hole first, and watches each other's shots. The host picks the course and conditions and moves everyone to the next hole.
 
-`MP` holds the game and `MP.room` is what everyone sees: the players, the course, the hole and the scores. The host's phone keeps the room and sends all of it to the others whenever it changes (`tell`). The others send their shots and scores back (`tellMine`), and `follow` brings each phone to where the room is. Anything that comes from another phone goes through `tidyRoom`, `fixGolfer` and `fixCond`. A phone that drops out keeps trying and picks up where it left off. If the host leaves for good, the game ends.
+`MP` holds the game and `MP.room` is what everyone sees: the players, the course, the hole and the scores. The host's phone keeps the room and sends all of it to the others whenever it changes (`tell`). The others send their shots and scores back (`tellMine`), and `follow` brings each phone to where the room is. Anything that comes from another phone goes through `tidyRoom`, `fixGolfer` and `fixCond`. A phone that drops out keeps trying and picks up where it left off. If the host leaves for good, the game ends. If the game is open twice on one phone, the copy opened last takes over (`letGo`).
 
 When taking turns, the host decides whose shot it is (`settle`). The player's phone sends what is happening about 20 times a second (`shoot`), and the others show it a moment later with the same drawing code (`watch`), so they see that player's golfer and view. `endTurn` reports where the ball finished.
 
-The phones talk to each other directly over WebRTC (`line`). PeerJS's free public server introduces them (`broker`), and its relays help when two phones can't reach each other. The addresses are in `NET`. That service has no guarantee, so to use another PeerServer, change them there.
+The phones talk to each other directly over WebRTC (`line`). PeerJS's free public server introduces them (`broker`). There is no working relay: PeerJS has closed its free one, so two phones on networks that block direct connections, such as some mobile data, can't play together until a TURN server is added to `NET.ice`. The addresses are in `NET`. That service has no guarantee, so to use another PeerServer, change them there.
 
 Two phones can only play together if `VER` matches. It changes by itself when anything that shapes a course changes. Raise its number when the messages change.
 
 ## Sound
 
-Every sound is made in code, with no sound files. `NOISE` holds one for each event, including a different swing and strike for each kind of club. `ambient` plays the background: air and wind that follow the wind on the hole, and the birds, insects and waves listed in `AIR` for each setting. There is no crowd.
+Every sound is made in code, with no sound files. `NOISE` holds one for each event, including a different swing and strike for each kind of club. `ambient` plays the background: air and wind that follow the wind on the hole, and the birds, insects and waves listed in `AIR` for each setting. The crowd is only heard in tournaments: `applaud` builds clapping out of separate people, and `voices` makes the oohs.
 
 ## Saving
 
