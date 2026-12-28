@@ -16,7 +16,7 @@ On a window wider than it is tall, and at least 480 pixels high, the game fills 
 A controller such as a DualShock works through the browser's Gamepad API (`padTick`), and the numbers are in `PAD`:
 
 - **Left stick** aims, and the **d-pad** left and right makes small changes.
-- **Right stick** swings: pull down, then push up when the club gets to the top. Letting go cancels. The stick is short, so a pull within `PAD.near` of the flag on the power bar counts as on it.
+- **Right stick** swings: pull down, then push up when the club gets to the top. Letting go cancels. The stick is short, so a pull within `PAD.near` of the flag on the power bar counts as on it. On a putt the power builds up while the stick is pulled, faster the further it goes, and holds still when the stick is eased back inside `PAD.hold`.
 - **Cross** held and let go also swings, like the space bar. It taps in when that is on offer, and skips waits.
 - **Either stick** left or right bends the ball in the air.
 - **L1 and R1**, or the d-pad down and up, change club. **Square** is Shot Tuning, **Triangle** the map, **Circle** goes back and **Options** opens the menu.
