@@ -19,7 +19,7 @@ The three 18-hole courses are in `COURSES`, one line per hole. The comment above
 
 ## Ball and clubs
 
-Distances are in `CLUBS`, bounce and roll in `SURF` and `FIRM` (soft, medium and hard ground, picked before each round), and how much power each lie costs in `LIE`, and how far a shot from it can stray in `STRAY`. `plan` picks the club and target. `spun` turns the marker on the ball into spin, height and sideways push, and `SHAPE` is the strongest push `PUNCH` is how low and soft a punch is, and `FLOP` how high a flop goes. `FRINGE` and `LIGHT` are how wide the fringe and the light rough are. `atCup` decides if the ball drops, runs round the lip or gets across, from its speed and how far off centre it is. `HOLE` is the size of the hole. `hitTree` handles trunks and branches, `TREE` holds the odds of hitting a branch and the speed kept, and `CROWN` is the shape of each kind of tree.
+Distances are in `CLUBS`, bounce and roll in `SURF` and `FIRM` (soft, medium and hard ground, picked before each round), and how much power each lie costs in `LIE`, and how far a shot from it can stray in `STRAY`. `plan` picks the club and target. `spun` turns the marker on the ball into spin, height and sideways push, and `SHAPE` is the strongest push. `PUNCH` is how low and soft a punch is, and `FLOP` how high a flop goes. `FRINGE` and `LIGHT` are how wide the fringe and the light rough are. The fringe rolls about half as far as the green, and `puttLen` allows for that when it suggests a putt. `slopeAt` reads the slope under the ball: `LEAN` is how much of it goes into the height of the shot, and `BEND1` how much a ball above or below the feet curves. `atCup` decides if the ball drops, runs round the back of the hole or gets across, from its speed and how far off centre it is, and `rimStep` rolls it round. `HOLE` is the size of the hole. `hitTree` handles trunks and branches, `TREE` holds the odds of hitting a branch and the speed kept, and `CROWN` is the shape of each kind of tree.
 
 Swing timing is `BACK` (seconds for a full backswing), `TOP` (how long you can wait at the top for free) and `kept` (how fast the power drains after that). `backswing` runs it each frame. `SMOOTH` is how far the club trails the finger, which evens out a finger that drags or sticks on the glass. Power that drained while the finger was stuck comes back when it moves on.
 
@@ -42,6 +42,10 @@ When taking turns, the host decides whose shot it is (`settle`). The player's ph
 The phones talk to each other directly over WebRTC (`line`). PeerJS's free public server introduces them (`broker`), and its relays help when two phones can't reach each other. The addresses are in `NET`. That service has no guarantee, so to use another PeerServer, change them there.
 
 Two phones can only play together if `VER` matches. It changes by itself when anything that shapes a course changes. Raise its number when the messages change.
+
+## Sound
+
+Every sound is made in code, with no sound files. `NOISE` holds one for each event, including a different swing and strike for each kind of club. `ambient` plays the background: air and wind that follow the wind on the hole, and the birds, insects and waves listed in `AIR` for each setting. There is no crowd.
 
 ## Saving
 
