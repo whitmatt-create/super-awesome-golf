@@ -509,7 +509,7 @@ void main(){vec2 uv=(p.xz-B.xy+.5)/B.zw;vec4 d=texture(D,uv);float px=max(length
  if(e.x==2.&&d<1.7){pose=4.;up=.12*exp(-d*5.)*abs(sin(d*12.));}
  vec2 q=vec2((c.x-.5)*a.w*.5,c.y*a.w);float s=sin(tip*b.y),k=cos(tip*b.y);q=vec2(q.x*k+q.y*s,q.y*k-q.x*s);vec3 l=loc(a.xyz);l.x+=q.x;l.y+=q.y+up-.03;gl_Position=M*vec4(l,1.);w=gl_Position.w;if(w<cut||e.x==3.)gl_Position=vec4(9.,9.,9.,1.);u=vec2((pose+mix(.01,.99,c.x))/5.,(b.x+mix(.995,.005,c.y))/${CAST.toFixed(1)});}`,
  CF=HEAD+`in vec2 u;in float w;uniform sampler2D D;uniform vec3 fog;out vec4 o;void main(){vec4 k=texture(D,u);if(k.a<.45)discard;o=vec4(mix(k.rgb/k.a,fog,smoothstep(140.,1100.,w)*.85),smoothstep(.4,.75,k.a));}`,
- /* ropes, posts and the leaderboard: b is a colour, or below 0 a place in the leaderboard's picture */
+ /* the leaderboard and its posts: b is a colour, or below 0 a place in the leaderboard's picture */
  QV=HEAD+XF+`layout(location=0) in vec3 a;layout(location=1) in vec3 b;out vec3 c;out float w;void main(){c=b;gl_Position=M*vec4(loc(a),1.);w=gl_Position.w;}`,
  QF=HEAD+`in vec3 c;in float w;uniform sampler2D D;uniform vec3 fog;out vec4 o;void main(){vec3 k=c.x<0.?texture(D,c.yz).rgb:c;o=vec4(mix(k,fog,smoothstep(140.,1100.,w)*.85),1.);}`,
  SV=HEAD+`void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,.9999,1.);}`,
@@ -1031,15 +1031,13 @@ let castPic=null;function cast(){if(castPic)return castPic;const w=128,k=256,A=c
  for(let i=0;i<CAST;i++){const f=i%2,L=fixGolfer({body:f,skin:r()*6|0,hair:r()*7|0,cut:one(f?[1,2,6,7,7,8]:[0,0,1,2,3,5]),beard:one([0,0,0,1,2]),wear:one([0,0,1,2,2]),face:r()*3|0,nose:r()*3|0,wears:one(f?[0,1,2]:[0,0,1]),shirt:(i*5+2)%12,leg:one([0,1,7,10,10]),cap:r()*12|0}),shoe=one(['#f7f5ee','#23272e','#7b1e2e']);
   DO.forEach((p,j)=>{g.clearRect(0,0,w,k);FIG.add([0,0],{...p,yaw:FACE+(r()-.5)*.3},look(L,{mood:MOOD[j],shoe}),1,null,{px:120});FIG.flush();x.drawImage(q,j*w,i*k)})}
  [cv,g,W,H,V]=keep;return A}
-/* fills a hole with people behind ropes, beside the tee, where the drives land and round the back of the green, and puts up a leaderboard. The same hole always gets the same people, so a friend's phone sees them too. Nobody stands in sand or water, or in a tree
+/* fills a hole with people: beside the tee, where the drives land and round the back of the green, and puts up a leaderboard. The same hole always gets the same people, so a friend's phone sees them too. Nobody stands in sand or water, or in a tree
    A spectator: who the picture is, own a number from 0 to 1 that decides how easily they are pleased, do what has happened to them (1 hit by a ball, 2 startled, 3 out of the way), at when */
 function gallery(h){const r=rng(h.seed+'gallery'),F=h.fans=[],Q=h.props=[],put=(c,...v)=>{for(const p of v)Q.push(...p,...c)},quad=(c,a,b,d,e)=>put(c,a,b,d,b,e,d),col=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255),
   clear=(x,z)=>!h.out(x,z)&&h.d(x,z,3)>1.6&&h.d(x,z,2)>1&&h.d(x,z,1)>5.2&&h.d(x,z,0)>1.2,tree=(x,z,k=1)=>h.trees.some(t=>Math.hypot(t.x-x,t.z-z)<k*(t.hit?1.1:t.k==10?9:.5+t.H*.3)),
-  WHITE=[.97,.97,.94],ROPE=[.98,.85,.35],
-  post=(x,z)=>{const y=h.y(x,z)-.05;for(const [a,b] of [[.035,0],[0,.035]])quad(WHITE,[x-a,y,z-b],[x+a,y,z+b],[x-a,y+1,z-b],[x+a,y+1,z+b])},
-  rope=run=>{for(let i=0;i<run.length;i+=3){post(...run[i]);const a=run[i],b=run[i+3];if(!b)break;let p=null;for(let k=0;k<=4;k++){const u=k/4,x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u,y=mixN(h.y(...a),h.y(...b),u)+.9-.14*Math.sin(u*Math.PI);if(p)quad(ROPE,p,[x,y,z],[p[0],p[1]+.055,p[2]],[x,y+.055,z]);p=[x,y,z]}}},
-  /* pts: places along a rope, each with the way that is outwards. deep: how many rows, full: how packed they are */
-  line=(pts,deep,full)=>{let run=[];const end=()=>{if(run.length>6)rope(run);else for(const p of run)p[2].length=0;for(const p of run)F.push(...p[2]);run=[]};
+  WHITE=[.97,.97,.94],
+  /* pts: places along the front of a crowd, each with the way that is outwards. Fewer than seven in a row is too few to bother with. deep: how many rows, full: how packed they are */
+  line=(pts,deep,full)=>{let run=[];const end=()=>{if(run.length>6)for(const p of run)F.push(...p[2]);run=[]};
    for(const [x,z,ox,oz] of pts){if(!clear(x,z)||tree(x,z,.5)){end();continue}const who=[];for(let k=0;k<deep;k++){if(r()>full*(1-k*.15))continue;const o=.75+k*.8+r()*.3,e=(r()-.5)*.35,X=x+ox*o-oz*e,Z=z+oz*o+ox*e;if(!clear(X,Z)||tree(X,Z))continue;who.push({x:X,z:Z,y:h.y(X,Z),H:2.2*(.9+r()*.16),who:r()*CAST|0,flip:r()<.5?-1:1,own:r(),beat:r()})}run.push([x,z,who])}end()},
   side=(s0,s1,off,deep,full)=>{for(const sg of [-1,1]){const pts=[];for(let s=s0;s<s1;s+=.95){const c=h.at(s),o=sg*off(s);pts.push([c.x+c.tz*o,c.z-c.tx*o,sg*c.tz,-sg*c.tx])}line(pts,deep,full)}};
  side(3,h.par==3?44:62,s=>6.6+s*.05,2,.62);if(h.par>3)side(188,Math.min(272,h.L-48),()=>h.half+LIGHT+3,2,.36);

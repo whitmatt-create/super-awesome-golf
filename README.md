@@ -57,7 +57,7 @@ The twelve ready-made golfers and their strengths are in `WHO`: six women with t
 
 The computer's golfers don't really play. `aiScore` gives each one a score for each hole from the game's seed, so friends' phones all agree without sending anything. `LEVEL` is how good they are on each setting. On your own, up to three of them have a ball on the hole (`planGhosts`), which takes as many shots as their score.
 
-Tournaments have a field of 24 (`FIELD`), a leaderboard and a gallery. `gallery` plants the spectators, ropes and the leaderboard sign on a hole, with its own random numbers, so the course doesn't change. The spectators are pictures drawn by `FIG` (`cast`), and the graphics card picks which one to show, so a few hundred cost very little. `ROAR` is how they react, `makeWay` moves them out of a shot's way, and `hitFan` is what happens when a ball meets one.
+Tournaments have a field of 24 (`FIELD`), a leaderboard and a gallery. `gallery` plants the spectators and the leaderboard sign on a hole, with its own random numbers, so the course doesn't change. The spectators are pictures drawn by `FIG` (`cast`), and the graphics card picks which one to show, so a few hundred cost very little. `ROAR` is how they react, `makeWay` moves them out of a shot's way, and `hitFan` is what happens when a ball meets one.
 
 ## Playing with friends
 
